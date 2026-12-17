@@ -12,6 +12,15 @@ export {
   type DocumentUploadParams,
 } from './document';
 export {
+  Embeddings,
+  type EmbeddingData,
+  type EmbeddingRequest,
+  type EmbeddingResponse,
+  type EmbeddingUsage,
+  type ReasoningOptions,
+  type EmbeddingCreateParams,
+} from './embeddings/embeddings';
+export {
   Feedback,
   type BatchRequest,
   type BatchResponse,

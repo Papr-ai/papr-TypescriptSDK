@@ -430,6 +430,84 @@ export const sdkMethods: SdkMethod[] = [
     httpMethod: 'delete',
     httpPath: '/v1/graph/domains/{domain_id}',
   },
+  {
+    clientCallName: 'client.embeddings.create',
+    fullyQualifiedName: 'embeddings.create',
+    httpMethod: 'post',
+    httpPath: '/v1/embeddings',
+  },
+  {
+    clientCallName: 'client.embeddings.models.list',
+    fullyQualifiedName: 'embeddings.models.list',
+    httpMethod: 'get',
+    httpPath: '/v1/embeddings/models',
+  },
+  {
+    clientCallName: 'client.embeddings.batches.create',
+    fullyQualifiedName: 'embeddings.batches.create',
+    httpMethod: 'post',
+    httpPath: '/v1/embeddings/batches',
+  },
+  {
+    clientCallName: 'client.embeddings.batches.retrieve',
+    fullyQualifiedName: 'embeddings.batches.retrieve',
+    httpMethod: 'get',
+    httpPath: '/v1/embeddings/batches/{job_id}',
+  },
+  {
+    clientCallName: 'client.embeddings.batches.cancel',
+    fullyQualifiedName: 'embeddings.batches.cancel',
+    httpMethod: 'delete',
+    httpPath: '/v1/embeddings/batches/{job_id}',
+  },
+  {
+    clientCallName: 'client.embeddings.batches.listModels',
+    fullyQualifiedName: 'embeddings.batches.listModels',
+    httpMethod: 'get',
+    httpPath: '/v1/embeddings/batches/models',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.create',
+    fullyQualifiedName: 'embeddings.bandSchemas.create',
+    httpMethod: 'post',
+    httpPath: '/v1/embeddings/band-schemas',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.retrieve',
+    fullyQualifiedName: 'embeddings.bandSchemas.retrieve',
+    httpMethod: 'get',
+    httpPath: '/v1/embeddings/band-schemas/{domain_id}',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.update',
+    fullyQualifiedName: 'embeddings.bandSchemas.update',
+    httpMethod: 'put',
+    httpPath: '/v1/embeddings/band-schemas/{domain_id}',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.list',
+    fullyQualifiedName: 'embeddings.bandSchemas.list',
+    httpMethod: 'get',
+    httpPath: '/v1/embeddings/band-schemas',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.delete',
+    fullyQualifiedName: 'embeddings.bandSchemas.delete',
+    httpMethod: 'delete',
+    httpPath: '/v1/embeddings/band-schemas/{domain_id}',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.catalog.retrieve',
+    fullyQualifiedName: 'embeddings.bandSchemas.catalog.retrieve',
+    httpMethod: 'get',
+    httpPath: '/v1/embeddings/band-schemas/{domain_id}/catalog',
+  },
+  {
+    clientCallName: 'client.embeddings.bandSchemas.catalog.refresh',
+    fullyQualifiedName: 'embeddings.bandSchemas.catalog.refresh',
+    httpMethod: 'post',
+    httpPath: '/v1/embeddings/band-schemas/{domain_id}/catalog/refresh',
+  },
 ];
 
 function allowedMethodsForCodeTool(options: McpOptions | undefined): SdkMethod[] | undefined {

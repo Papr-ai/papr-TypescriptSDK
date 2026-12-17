@@ -390,3 +390,75 @@ Methods:
 - <code title="put /v1/graph/domains/{domain_id}">client.graph.domains.<a href="./src/resources/graph/domains.ts">update</a>(domainID, { ...params }) -> DomainUpdateResponse</code>
 - <code title="get /v1/graph/domains">client.graph.domains.<a href="./src/resources/graph/domains.ts">list</a>() -> DomainListResponse</code>
 - <code title="delete /v1/graph/domains/{domain_id}">client.graph.domains.<a href="./src/resources/graph/domains.ts">delete</a>(domainID) -> DomainDeleteResponse</code>
+
+# Embeddings
+
+Types:
+
+- <code><a href="./src/resources/embeddings/embeddings.ts">EmbeddingData</a></code>
+- <code><a href="./src/resources/embeddings/embeddings.ts">EmbeddingRequest</a></code>
+- <code><a href="./src/resources/embeddings/embeddings.ts">EmbeddingResponse</a></code>
+- <code><a href="./src/resources/embeddings/embeddings.ts">EmbeddingUsage</a></code>
+- <code><a href="./src/resources/embeddings/embeddings.ts">ReasoningOptions</a></code>
+
+Methods:
+
+- <code title="post /v1/embeddings">client.embeddings.<a href="./src/resources/embeddings/embeddings.ts">create</a>({ ...params }) -> EmbeddingResponse</code>
+
+## Models
+
+Types:
+
+- <code><a href="./src/resources/embeddings/models.ts">EmbeddingModelInfo</a></code>
+- <code><a href="./src/resources/embeddings/models.ts">EmbeddingModelList</a></code>
+
+Methods:
+
+- <code title="get /v1/embeddings/models">client.embeddings.models.<a href="./src/resources/embeddings/models.ts">list</a>() -> EmbeddingModelList</code>
+
+## Batches
+
+Types:
+
+- <code><a href="./src/resources/embeddings/batches.ts">BatchEmbeddingRequest</a></code>
+- <code><a href="./src/resources/embeddings/batches.ts">BatchCreateResponse</a></code>
+- <code><a href="./src/resources/embeddings/batches.ts">BatchRetrieveResponse</a></code>
+- <code><a href="./src/resources/embeddings/batches.ts">BatchCancelResponse</a></code>
+- <code><a href="./src/resources/embeddings/batches.ts">BatchListModelsResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/embeddings/batches">client.embeddings.batches.<a href="./src/resources/embeddings/batches.ts">create</a>({ ...params }) -> BatchCreateResponse</code>
+- <code title="get /v1/embeddings/batches/{job_id}">client.embeddings.batches.<a href="./src/resources/embeddings/batches.ts">retrieve</a>(jobID) -> BatchRetrieveResponse</code>
+- <code title="delete /v1/embeddings/batches/{job_id}">client.embeddings.batches.<a href="./src/resources/embeddings/batches.ts">cancel</a>(jobID) -> BatchCancelResponse</code>
+- <code title="get /v1/embeddings/batches/models">client.embeddings.batches.<a href="./src/resources/embeddings/batches.ts">listModels</a>() -> BatchListModelsResponse</code>
+
+## BandSchemas
+
+Types:
+
+- <code><a href="./src/resources/embeddings/band-schemas/band-schemas.ts">BandSchemaCreateResponse</a></code>
+- <code><a href="./src/resources/embeddings/band-schemas/band-schemas.ts">BandSchemaRetrieveResponse</a></code>
+- <code><a href="./src/resources/embeddings/band-schemas/band-schemas.ts">BandSchemaUpdateResponse</a></code>
+- <code><a href="./src/resources/embeddings/band-schemas/band-schemas.ts">BandSchemaListResponse</a></code>
+- <code><a href="./src/resources/embeddings/band-schemas/band-schemas.ts">BandSchemaDeleteResponse</a></code>
+
+Methods:
+
+- <code title="post /v1/embeddings/band-schemas">client.embeddings.bandSchemas.<a href="./src/resources/embeddings/band-schemas/band-schemas.ts">create</a>({ ...params }) -> BandSchemaCreateResponse</code>
+- <code title="get /v1/embeddings/band-schemas/{domain_id}">client.embeddings.bandSchemas.<a href="./src/resources/embeddings/band-schemas/band-schemas.ts">retrieve</a>(domainID) -> BandSchemaRetrieveResponse</code>
+- <code title="put /v1/embeddings/band-schemas/{domain_id}">client.embeddings.bandSchemas.<a href="./src/resources/embeddings/band-schemas/band-schemas.ts">update</a>(domainID, { ...params }) -> BandSchemaUpdateResponse</code>
+- <code title="get /v1/embeddings/band-schemas">client.embeddings.bandSchemas.<a href="./src/resources/embeddings/band-schemas/band-schemas.ts">list</a>() -> BandSchemaListResponse</code>
+- <code title="delete /v1/embeddings/band-schemas/{domain_id}">client.embeddings.bandSchemas.<a href="./src/resources/embeddings/band-schemas/band-schemas.ts">delete</a>(domainID) -> BandSchemaDeleteResponse</code>
+
+### Catalog
+
+Types:
+
+- <code><a href="./src/resources/embeddings/band-schemas/catalog.ts">CatalogRetrieveResponse</a></code>
+- <code><a href="./src/resources/embeddings/band-schemas/catalog.ts">CatalogRefreshResponse</a></code>
+
+Methods:
+
+- <code title="get /v1/embeddings/band-schemas/{domain_id}/catalog">client.embeddings.bandSchemas.catalog.<a href="./src/resources/embeddings/band-schemas/catalog.ts">retrieve</a>(domainID) -> CatalogRetrieveResponse</code>
+- <code title="post /v1/embeddings/band-schemas/{domain_id}/catalog/refresh">client.embeddings.bandSchemas.catalog.<a href="./src/resources/embeddings/band-schemas/catalog.ts">refresh</a>(domainID) -> CatalogRefreshResponse</code>

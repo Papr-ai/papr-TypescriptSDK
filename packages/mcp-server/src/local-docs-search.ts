@@ -2234,13 +2234,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains',
     httpMethod: 'get',
     summary: "List available domains (builtins + caller's custom domains)",
-    description: "List available domains (builtins + caller's custom domains)",
+    description: 'Deprecated: use `GET /v1/embeddings/band-schemas` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) list',
     qualified: 'client.graph.domains.list',
     response:
       '{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }',
     markdown:
-      "## list\n\n`client.graph.domains.list(): { domains: object[]; }`\n\n**get** `/v1/graph/domains`\n\nList available domains (builtins + caller's custom domains)\n\n### Returns\n\n- `{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }`\n\n  - `domains: { description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }[]`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domains = await client.graph.domains.list();\n\nconsole.log(domains);\n```",
+      "## list\n\n`client.graph.domains.list(): { domains: object[]; }`\n\n**get** `/v1/graph/domains`\n\nDeprecated: use `GET /v1/embeddings/band-schemas` (client.embeddings.band_schemas).\n\n### Returns\n\n- `{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }`\n\n  - `domains: { description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }[]`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domains = await client.graph.domains.list();\n\nconsole.log(domains);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.list',
@@ -2262,7 +2262,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains',
     httpMethod: 'post',
     summary: 'Create a custom domain',
-    description: 'Create a custom domain',
+    description: 'Deprecated: use `POST /v1/embeddings/band-schemas` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) create',
     qualified: 'client.graph.domains.create',
     params: [
@@ -2277,7 +2277,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
     markdown:
-      "## create\n\n`client.graph.domains.create(description: string, domain_id: string, name: string, signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[], catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**post** `/v1/graph/domains`\n\nCreate a custom domain\n\n### Parameters\n\n- `description: string`\n  What this domain models.\n\n- `domain_id: string`\n  Custom id, e.g. 'acme:support_tickets:1.0.0'.\n\n- `name: string`\n  Human-readable domain name.\n\n- `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  Per-domain signal definitions.\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Domain-level default signal weight multipliers. Applied automatically on every rerank/search request for this domain (unless the caller supplies their own signal_multipliers, which take priority). Keys are field names (e.g. 'key_claim') or Hz-strings (e.g. '70.0'). Values: 0.0 = disable band, 1.0 = unchanged, 2.0 = 2× boost.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(domain);\n```",
+      "## create\n\n`client.graph.domains.create(description: string, domain_id: string, name: string, signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[], catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**post** `/v1/graph/domains`\n\nDeprecated: use `POST /v1/embeddings/band-schemas` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `description: string`\n  What this domain models.\n\n- `domain_id: string`\n  Custom id, e.g. 'acme:support_tickets:1.0.0'.\n\n- `name: string`\n  Human-readable domain name.\n\n- `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  Per-domain signal definitions.\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Domain-level default signal weight multipliers. Applied automatically on every rerank/search request for this domain (unless the caller supplies their own signal_multipliers, which take priority). Keys are field names (e.g. 'key_claim') or Hz-strings (e.g. '70.0'). Values: 0.0 = disable band, 1.0 = unchanged, 2.0 = 2× boost.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.create',
@@ -2300,14 +2300,15 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains/{domain_id}',
     httpMethod: 'get',
     summary: 'Get a single domain by id',
-    description: 'Get a single domain by id',
+    description:
+      'Deprecated: use `GET /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) retrieve',
     qualified: 'client.graph.domains.retrieve',
     params: ['domain_id: string;'],
     response:
       "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
     markdown:
-      "## retrieve\n\n`client.graph.domains.retrieve(domain_id: string): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**get** `/v1/graph/domains/{domain_id}`\n\nGet a single domain by id\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.retrieve('domain_id');\n\nconsole.log(domain);\n```",
+      "## retrieve\n\n`client.graph.domains.retrieve(domain_id: string): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**get** `/v1/graph/domains/{domain_id}`\n\nDeprecated: use `GET /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.retrieve('domain_id');\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.retrieve',
@@ -2330,7 +2331,8 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains/{domain_id}',
     httpMethod: 'put',
     summary: 'Update name, description, or signal_multipliers for a custom domain',
-    description: 'Update name, description, or signal_multipliers for a custom domain',
+    description:
+      'Deprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) update',
     qualified: 'client.graph.domains.update',
     params: [
@@ -2344,7 +2346,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
     markdown:
-      "## update\n\n`client.graph.domains.update(domain_id: string, catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, description?: string, name?: string, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**put** `/v1/graph/domains/{domain_id}`\n\nUpdate name, description, or signal_multipliers for a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `description?: string`\n  Updated description.\n\n- `name?: string`\n  Updated human-readable name.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Replace the domain-level signal_multipliers entirely. Pass an empty dict {} to clear all multipliers. Omit the field to leave existing multipliers unchanged.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.update('domain_id');\n\nconsole.log(domain);\n```",
+      "## update\n\n`client.graph.domains.update(domain_id: string, catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, description?: string, name?: string, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**put** `/v1/graph/domains/{domain_id}`\n\nDeprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `domain_id: string`\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `description?: string`\n  Updated description.\n\n- `name?: string`\n  Updated human-readable name.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Replace the domain-level signal_multipliers entirely. Pass an empty dict {} to clear all multipliers. Omit the field to leave existing multipliers unchanged.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.update('domain_id');\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.update',
@@ -2367,13 +2369,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains/{domain_id}',
     httpMethod: 'delete',
     summary: 'Delete a custom domain',
-    description: 'Delete a custom domain',
+    description:
+      'Deprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) delete',
     qualified: 'client.graph.domains.delete',
     params: ['domain_id: string;'],
     response: '{ deleted: boolean; domain_id: string; }',
     markdown:
-      "## delete\n\n`client.graph.domains.delete(domain_id: string): { deleted: boolean; domain_id: string; }`\n\n**delete** `/v1/graph/domains/{domain_id}`\n\nDelete a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ deleted: boolean; domain_id: string; }`\n\n  - `deleted: boolean`\n  - `domain_id: string`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.delete('domain_id');\n\nconsole.log(domain);\n```",
+      "## delete\n\n`client.graph.domains.delete(domain_id: string): { deleted: boolean; domain_id: string; }`\n\n**delete** `/v1/graph/domains/{domain_id}`\n\nDeprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ deleted: boolean; domain_id: string; }`\n\n  - `deleted: boolean`\n  - `domain_id: string`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.delete('domain_id');\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.delete',
@@ -2388,6 +2391,426 @@ const EMBEDDED_METHODS: MethodEntry[] = [
       http: {
         example:
           'curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'create',
+    endpoint: '/v1/embeddings',
+    httpMethod: 'post',
+    summary: 'Create query or document embeddings',
+    description:
+      'Embed one text or a batch with a Papr embedding model. Synchronous, for up to `max_batch_size` texts per call.\n\n**Models** (GET /v1/embeddings/models for live limits):\n- `papr-embed-code-1-4b` (2560 dims) and `papr-embed-code-1-0.6b` (1024 dims): plain text embeddings, strong on\n  code and technical text, 8,192-token context.\n- `papr-embed-schema-1-4b` and `papr-embed-schema-1-0.6b`: schema-aware embeddings that also encode the\n  structured dimensions of a band schema (`band_schema_id`), for retrieval that matches *why* two texts are similar.\n\n**Queries vs documents:** embed what you index with `input_type: "document"` and searches with\n`input_type: "query"` plus an `instruction`. Vectors are L2-normalised, so rank by dot product.\n\n**Errors:** `413` when a request exceeds `max_total_tokens_per_request` (split the batch), `429` with `Retry-After`\nwhen capacity is saturated. Inputs longer than the context are truncated and counted in `usage.truncated_inputs`.\nBilled per token (`usage.total_tokens`).',
+    stainlessPath: '(resource) embeddings > (method) create',
+    qualified: 'client.embeddings.create',
+    params: [
+      'input: string | string[];',
+      "input_type: 'query' | 'document';",
+      'band_schema_id?: string;',
+      'instruction?: string;',
+      'model?: string;',
+      "reasoning?: { effort?: 'low' | 'medium' | 'high' | 'max'; tier?: 'swift' | 'balanced' | 'frontier'; };",
+      'schema_id?: string;',
+      "scoring?: 'concat' | 'chamfer';",
+    ],
+    response:
+      "{ data: { embedding: number[]; index: number; object?: 'embedding'; }[]; meta: object; model: string; usage: { input_count: number; max_input_tokens?: number; reasoning_units?: number; total_tokens?: number; truncated_inputs?: number; }; object?: 'list'; }",
+    markdown:
+      "## create\n\n`client.embeddings.create(input: string | string[], input_type: 'query' | 'document', band_schema_id?: string, instruction?: string, model?: string, reasoning?: { effort?: 'low' | 'medium' | 'high' | 'max'; tier?: 'swift' | 'balanced' | 'frontier'; }, schema_id?: string, scoring?: 'concat' | 'chamfer'): { data: embedding_data[]; meta: object; model: string; usage: embedding_usage; object?: 'list'; }`\n\n**post** `/v1/embeddings`\n\nEmbed one text or a batch with a Papr embedding model. Synchronous, for up to `max_batch_size` texts per call.\n\n**Models** (GET /v1/embeddings/models for live limits):\n- `papr-embed-code-1-4b` (2560 dims) and `papr-embed-code-1-0.6b` (1024 dims): plain text embeddings, strong on\n  code and technical text, 8,192-token context.\n- `papr-embed-schema-1-4b` and `papr-embed-schema-1-0.6b`: schema-aware embeddings that also encode the\n  structured dimensions of a band schema (`band_schema_id`), for retrieval that matches *why* two texts are similar.\n\n**Queries vs documents:** embed what you index with `input_type: \"document\"` and searches with\n`input_type: \"query\"` plus an `instruction`. Vectors are L2-normalised, so rank by dot product.\n\n**Errors:** `413` when a request exceeds `max_total_tokens_per_request` (split the batch), `429` with `Retry-After`\nwhen capacity is saturated. Inputs longer than the context are truncated and counted in `usage.truncated_inputs`.\nBilled per token (`usage.total_tokens`).\n\n### Parameters\n\n- `input: string | string[]`\n  One text or up to `max_batch_size` texts (see /v1/embeddings/models).\n\n- `input_type: 'query' | 'document'`\n  `query` for search queries (requires `instruction`), `document` for the texts you index.\n\n- `band_schema_id?: string`\n  Schema models only: the band schema to encode against, e.g. `code_search:cosqa:2.0.0`. List them at GET /v1/embeddings/band-schemas.\n\n- `instruction?: string`\n  Required when `input_type` is `query`: the task prepended to each query, e.g. \"Given a code search query, retrieve relevant code snippets\". Send \"\" to embed bare. Not allowed for documents.\n\n- `model?: string`\n  Model id from GET /v1/embeddings/models. `papr-embed-code-1-*` returns plain text embeddings; `papr-embed-schema-1-*` returns schema-aware embeddings (set `band_schema_id`).\n\n- `reasoning?: { effort?: 'low' | 'medium' | 'high' | 'max'; tier?: 'swift' | 'balanced' | 'frontier'; }`\n  Live-teacher band generation. Provider-neutral by design.\n  - `effort?: 'low' | 'medium' | 'high' | 'max'`\n  - `tier?: 'swift' | 'balanced' | 'frontier'`\n\n- `schema_id?: string`\n  Deprecated alias of `band_schema_id`.\n\n- `scoring?: 'concat' | 'chamfer'`\n  Schema models only: how the bands are combined into the returned vector.\n\n### Returns\n\n- `{ data: { embedding: number[]; index: number; object?: 'embedding'; }[]; meta: object; model: string; usage: { input_count: number; max_input_tokens?: number; reasoning_units?: number; total_tokens?: number; truncated_inputs?: number; }; object?: 'list'; }`\n\n  - `data: { embedding: number[]; index: number; object?: 'embedding'; }[]`\n  - `meta: object`\n  - `model: string`\n  - `usage: { input_count: number; max_input_tokens?: number; reasoning_units?: number; total_tokens?: number; truncated_inputs?: number; }`\n  - `object?: 'list'`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst embeddingResponse = await client.embeddings.create({ input: ['def add(a, b): return a + b'], input_type: 'document' });\n\nconsole.log(embeddingResponse);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.create',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst embeddingResponse = await client.embeddings.create({\n  input: ['def add(a, b): return a + b'],\n  input_type: 'document',\n});\n\nconsole.log(embeddingResponse.data);",
+      },
+      python: {
+        method: 'embeddings.create',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nembedding_response = client.embeddings.create(\n    input=["def add(a, b): return a + b"],\n    input_type="document",\n)\nprint(embedding_response.data)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "input": [\n            "def add(a, b): return a + b"\n          ],\n          "input_type": "document",\n          "instruction": "Given a code search query, retrieve relevant code snippets",\n          "model": "papr-embed-code-1-4b"\n        }\'',
+      },
+    },
+  },
+  {
+    name: 'list',
+    endpoint: '/v1/embeddings/models',
+    httpMethod: 'get',
+    summary: 'List available Papr embedding models',
+    description:
+      'Models you can pass to POST /v1/embeddings, with their dimensions, context length and batch limits.',
+    stainlessPath: '(resource) embeddings.models > (method) list',
+    qualified: 'client.embeddings.models.list',
+    response:
+      "{ data: { id: string; description: string; dimensions: number; input_types: 'query' | 'document'[]; max_batch_size: number; max_context_tokens: number; max_total_tokens_per_request: number; reasoning_efforts: string[]; reasoning_tiers: string[]; schema_id: string; status: 'live' | 'preview' | 'planned'; supports_reasoning: boolean; object?: 'model'; open_weights?: boolean; owned_by?: 'papr-ai'; }[]; object?: 'list'; }",
+    markdown:
+      "## list\n\n`client.embeddings.models.list(): { data: embedding_model_info[]; object?: 'list'; }`\n\n**get** `/v1/embeddings/models`\n\nModels you can pass to POST /v1/embeddings, with their dimensions, context length and batch limits.\n\n### Returns\n\n- `{ data: { id: string; description: string; dimensions: number; input_types: 'query' | 'document'[]; max_batch_size: number; max_context_tokens: number; max_total_tokens_per_request: number; reasoning_efforts: string[]; reasoning_tiers: string[]; schema_id: string; status: 'live' | 'preview' | 'planned'; supports_reasoning: boolean; object?: 'model'; open_weights?: boolean; owned_by?: 'papr-ai'; }[]; object?: 'list'; }`\n\n  - `data: { id: string; description: string; dimensions: number; input_types: 'query' | 'document'[]; max_batch_size: number; max_context_tokens: number; max_total_tokens_per_request: number; reasoning_efforts: string[]; reasoning_tiers: string[]; schema_id: string; status: 'live' | 'preview' | 'planned'; supports_reasoning: boolean; object?: 'model'; open_weights?: boolean; owned_by?: 'papr-ai'; }[]`\n  - `object?: 'list'`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst embeddingModelList = await client.embeddings.models.list();\n\nconsole.log(embeddingModelList);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.models.list',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst embeddingModelList = await client.embeddings.models.list();\n\nconsole.log(embeddingModelList.data);",
+      },
+      python: {
+        method: 'embeddings.models.list',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nembedding_model_list = client.embeddings.models.list()\nprint(embedding_model_list.data)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/models \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'create',
+    endpoint: '/v1/embeddings/batches',
+    httpMethod: 'post',
+    summary: 'Create an asynchronous batch embedding job',
+    description: 'Create an asynchronous batch embedding job',
+    stainlessPath: '(resource) embeddings.batches > (method) create',
+    qualified: 'client.embeddings.batches.create',
+    params: [
+      'input_uri: string;',
+      'models: string[];',
+      "input_type?: 'document' | 'query';",
+      'instruction?: string;',
+      'max_tokens?: number;',
+      "output_dtype?: 'float16' | 'float32';",
+      "precision?: 'bfloat16' | 'float32';",
+      'shard_rows?: number;',
+      'test_preempt_after?: number;',
+    ],
+    response: 'object',
+    markdown:
+      "## create\n\n`client.embeddings.batches.create(input_uri: string, models: string[], input_type?: 'document' | 'query', instruction?: string, max_tokens?: number, output_dtype?: 'float16' | 'float32', precision?: 'bfloat16' | 'float32', shard_rows?: number, test_preempt_after?: number): object`\n\n**post** `/v1/embeddings/batches`\n\nCreate an asynchronous batch embedding job\n\n### Parameters\n\n- `input_uri: string`\n  gs://bucket/path.jsonl, one {\"id\", \"text\"} object per line. The batch service account needs read access.\n\n- `models: string[]`\n  Models to run over the same input, e.g. papr-embed-code-1-4b, papr-embed-code-1-0.6b, qwen3-embedding-4b. Each produces its own output set.\n\n- `input_type?: 'document' | 'query'`\n\n- `instruction?: string`\n\n- `max_tokens?: number`\n  Truncate each text to this many tokens.\n\n- `output_dtype?: 'float16' | 'float32'`\n\n- `precision?: 'bfloat16' | 'float32'`\n  Compute precision. bfloat16 is ~3x faster; float32 reproduces the published scores bit-for-bit.\n\n- `shard_rows?: number`\n  Rows per resumable unit. Smaller = less work lost to a preemption, more objects in GCS.\n\n- `test_preempt_after?: number`\n  Internal testing: simulate a spot preemption after this many finished shards (first attempt only).\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst batch = await client.embeddings.batches.create({ input_uri: 'input_uri', models: ['string'] });\n\nconsole.log(batch);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.create',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batch = await client.embeddings.batches.create({\n  input_uri: 'input_uri',\n  models: ['string'],\n});\n\nconsole.log(batch);",
+      },
+      python: {
+        method: 'embeddings.batches.create',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch = client.embeddings.batches.create(\n    input_uri="input_uri",\n    models=["string"],\n)\nprint(batch)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "input_uri": "input_uri",\n          "models": [\n            "string"\n          ]\n        }\'',
+      },
+    },
+  },
+  {
+    name: 'retrieve',
+    endpoint: '/v1/embeddings/batches/{job_id}',
+    httpMethod: 'get',
+    summary: 'Status and progress of a batch embedding job',
+    description: 'Status and progress of a batch embedding job',
+    stainlessPath: '(resource) embeddings.batches > (method) retrieve',
+    qualified: 'client.embeddings.batches.retrieve',
+    params: ['job_id: string;'],
+    response: 'object',
+    markdown:
+      "## retrieve\n\n`client.embeddings.batches.retrieve(job_id: string): object`\n\n**get** `/v1/embeddings/batches/{job_id}`\n\nStatus and progress of a batch embedding job\n\n### Parameters\n\n- `job_id: string`\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst batch = await client.embeddings.batches.retrieve('job_id');\n\nconsole.log(batch);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.retrieve',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batch = await client.embeddings.batches.retrieve('job_id');\n\nconsole.log(batch);",
+      },
+      python: {
+        method: 'embeddings.batches.retrieve',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch = client.embeddings.batches.retrieve(\n    "job_id",\n)\nprint(batch)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches/$JOB_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'cancel',
+    endpoint: '/v1/embeddings/batches/{job_id}',
+    httpMethod: 'delete',
+    summary: 'Cancel a batch embedding job (finished shards are kept)',
+    description: 'Cancel a batch embedding job (finished shards are kept)',
+    stainlessPath: '(resource) embeddings.batches > (method) cancel',
+    qualified: 'client.embeddings.batches.cancel',
+    params: ['job_id: string;'],
+    response: 'object',
+    markdown:
+      "## cancel\n\n`client.embeddings.batches.cancel(job_id: string): object`\n\n**delete** `/v1/embeddings/batches/{job_id}`\n\nCancel a batch embedding job (finished shards are kept)\n\n### Parameters\n\n- `job_id: string`\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst response = await client.embeddings.batches.cancel('job_id');\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.cancel',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.embeddings.batches.cancel('job_id');\n\nconsole.log(response);",
+      },
+      python: {
+        method: 'embeddings.batches.cancel',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.embeddings.batches.cancel(\n    "job_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches/$JOB_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'list_models',
+    endpoint: '/v1/embeddings/batches/models',
+    httpMethod: 'get',
+    summary: 'Models available to batch jobs',
+    description: 'Models available to batch jobs',
+    stainlessPath: '(resource) embeddings.batches > (method) list_models',
+    qualified: 'client.embeddings.batches.listModels',
+    response: 'object',
+    markdown:
+      "## list_models\n\n`client.embeddings.batches.listModels(): object`\n\n**get** `/v1/embeddings/batches/models`\n\nModels available to batch jobs\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst response = await client.embeddings.batches.listModels();\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.listModels',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.embeddings.batches.listModels();\n\nconsole.log(response);",
+      },
+      python: {
+        method: 'embeddings.batches.list_models',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.embeddings.batches.list_models()\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches/models \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'list',
+    endpoint: '/v1/embeddings/band-schemas',
+    httpMethod: 'get',
+    summary: "List available domains (builtins + caller's custom domains)",
+    description: "List available domains (builtins + caller's custom domains)",
+    stainlessPath: '(resource) embeddings.band_schemas > (method) list',
+    qualified: 'client.embeddings.bandSchemas.list',
+    response:
+      '{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }',
+    markdown:
+      "## list\n\n`client.embeddings.bandSchemas.list(): { domains: object[]; }`\n\n**get** `/v1/embeddings/band-schemas`\n\nList available domains (builtins + caller's custom domains)\n\n### Returns\n\n- `{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }`\n\n  - `domains: { description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }[]`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchemas = await client.embeddings.bandSchemas.list();\n\nconsole.log(bandSchemas);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.list',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchemas = await client.embeddings.bandSchemas.list();\n\nconsole.log(bandSchemas.domains);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.list',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schemas = client.embeddings.band_schemas.list()\nprint(band_schemas.domains)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'create',
+    endpoint: '/v1/embeddings/band-schemas',
+    httpMethod: 'post',
+    summary: 'Create a custom domain',
+    description: 'Create a custom domain',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) create',
+    qualified: 'client.embeddings.bandSchemas.create',
+    params: [
+      'description: string;',
+      'domain_id: string;',
+      'name: string;',
+      "signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[];",
+      'catalog_config?: { enabled?: boolean; refresh_every_n?: number; };',
+      'routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; };',
+      'signal_multipliers?: object;',
+    ],
+    response:
+      "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
+    markdown:
+      "## create\n\n`client.embeddings.bandSchemas.create(description: string, domain_id: string, name: string, signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[], catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**post** `/v1/embeddings/band-schemas`\n\nCreate a custom domain\n\n### Parameters\n\n- `description: string`\n  What this domain models.\n\n- `domain_id: string`\n  Custom id, e.g. 'acme:support_tickets:1.0.0'.\n\n- `name: string`\n  Human-readable domain name.\n\n- `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  Per-domain signal definitions.\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Domain-level default signal weight multipliers. Applied automatically on every rerank/search request for this domain (unless the caller supplies their own signal_multipliers, which take priority). Keys are field names (e.g. 'key_claim') or Hz-strings (e.g. '70.0'). Values: 0.0 = disable band, 1.0 = unchanged, 2.0 = 2× boost.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.create',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.create',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.create(\n    description="description",\n    domain_id="domain_id",\n    name="name",\n    signals=[{\n        "description": "description",\n        "name": "name",\n    }],\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "description": "description",\n          "domain_id": "domain_id",\n          "name": "name",\n          "signals": [\n            {\n              "description": "description",\n              "name": "name"\n            }\n          ]\n        }\'',
+      },
+    },
+  },
+  {
+    name: 'retrieve',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}',
+    httpMethod: 'get',
+    summary: 'Get a single domain by id',
+    description: 'Get a single domain by id',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) retrieve',
+    qualified: 'client.embeddings.bandSchemas.retrieve',
+    params: ['domain_id: string;'],
+    response:
+      "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
+    markdown:
+      "## retrieve\n\n`client.embeddings.bandSchemas.retrieve(domain_id: string): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**get** `/v1/embeddings/band-schemas/{domain_id}`\n\nGet a single domain by id\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.retrieve('domain_id');\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.retrieve',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.retrieve('domain_id');\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.retrieve',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.retrieve(\n    "domain_id",\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'update',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}',
+    httpMethod: 'put',
+    summary: 'Update name, description, or signal_multipliers for a custom domain',
+    description: 'Update name, description, or signal_multipliers for a custom domain',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) update',
+    qualified: 'client.embeddings.bandSchemas.update',
+    params: [
+      'domain_id: string;',
+      'catalog_config?: { enabled?: boolean; refresh_every_n?: number; };',
+      'description?: string;',
+      'name?: string;',
+      'routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; };',
+      'signal_multipliers?: object;',
+    ],
+    response:
+      "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
+    markdown:
+      "## update\n\n`client.embeddings.bandSchemas.update(domain_id: string, catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, description?: string, name?: string, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**put** `/v1/embeddings/band-schemas/{domain_id}`\n\nUpdate name, description, or signal_multipliers for a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `description?: string`\n  Updated description.\n\n- `name?: string`\n  Updated human-readable name.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Replace the domain-level signal_multipliers entirely. Pass an empty dict {} to clear all multipliers. Omit the field to leave existing multipliers unchanged.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.update('domain_id');\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.update',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.update('domain_id');\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.update',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.update(\n    domain_id="domain_id",\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          "curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID \\\n    -X PUT \\\n    -H 'Content-Type: application/json' \\\n    -H \"X-API-Key: $PAPR_MEMORY_API_KEY\" \\\n    -d '{}'",
+      },
+    },
+  },
+  {
+    name: 'delete',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}',
+    httpMethod: 'delete',
+    summary: 'Delete a custom domain',
+    description: 'Delete a custom domain',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) delete',
+    qualified: 'client.embeddings.bandSchemas.delete',
+    params: ['domain_id: string;'],
+    response: '{ deleted: boolean; domain_id: string; }',
+    markdown:
+      "## delete\n\n`client.embeddings.bandSchemas.delete(domain_id: string): { deleted: boolean; domain_id: string; }`\n\n**delete** `/v1/embeddings/band-schemas/{domain_id}`\n\nDelete a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ deleted: boolean; domain_id: string; }`\n\n  - `deleted: boolean`\n  - `domain_id: string`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.delete('domain_id');\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.delete',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.delete('domain_id');\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.delete',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.delete(\n    "domain_id",\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'retrieve',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}/catalog',
+    httpMethod: 'get',
+    summary: 'Get the curated signal catalog for a domain',
+    description:
+      'Return the LLM-curated catalog showing what signal values exist in this domain.\n\nThe catalog is built incrementally from transform calls. It contains:\n- entity_clusters: semantically-grouped entity values\n- relationship_patterns: clustered relationship types\n- signal_value_counts: raw per-band value frequencies\n- domain_distribution: per-band document counts\n- total_documents: total transforms processed',
+    stainlessPath: '(resource) embeddings.band_schemas.catalog > (method) retrieve',
+    qualified: 'client.embeddings.bandSchemas.catalog.retrieve',
+    params: ['domain_id: string;'],
+    response:
+      '{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }',
+    markdown:
+      "## retrieve\n\n`client.embeddings.bandSchemas.catalog.retrieve(domain_id: string): { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }`\n\n**get** `/v1/embeddings/band-schemas/{domain_id}/catalog`\n\nReturn the LLM-curated catalog showing what signal values exist in this domain.\n\nThe catalog is built incrementally from transform calls. It contains:\n- entity_clusters: semantically-grouped entity values\n- relationship_patterns: clustered relationship types\n- signal_value_counts: raw per-band value frequencies\n- domain_distribution: per-band document counts\n- total_documents: total transforms processed\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  Curated summary of what's in a domain's frequency space.\n\n  - `domain_distribution?: object`\n  - `entity_clusters?: { label: string; count?: number; members?: string[]; }[]`\n  - `last_refreshed?: string`\n  - `last_updated?: string`\n  - `relationship_patterns?: { label: string; count?: number; members?: string[]; }[]`\n  - `signal_value_counts?: object`\n  - `total_documents?: number`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst catalog = await client.embeddings.bandSchemas.catalog.retrieve('domain_id');\n\nconsole.log(catalog);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.catalog.retrieve',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst catalog = await client.embeddings.bandSchemas.catalog.retrieve('domain_id');\n\nconsole.log(catalog.domain_distribution);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.catalog.retrieve',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ncatalog = client.embeddings.band_schemas.catalog.retrieve(\n    "domain_id",\n)\nprint(catalog.domain_distribution)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID/catalog \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'refresh',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}/catalog/refresh',
+    httpMethod: 'post',
+    summary: 'Trigger LLM clustering on buffered signal values',
+    description:
+      'Process any buffered signal values through LLM clustering.\n\nThis merges raw signal values from recent transform calls into semantic\nclusters. Normally happens automatically every N transforms, but this\nendpoint lets you trigger it on-demand.',
+    stainlessPath: '(resource) embeddings.band_schemas.catalog > (method) refresh',
+    qualified: 'client.embeddings.bandSchemas.catalog.refresh',
+    params: ['domain_id: string;'],
+    response:
+      '{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }',
+    markdown:
+      "## refresh\n\n`client.embeddings.bandSchemas.catalog.refresh(domain_id: string): { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }`\n\n**post** `/v1/embeddings/band-schemas/{domain_id}/catalog/refresh`\n\nProcess any buffered signal values through LLM clustering.\n\nThis merges raw signal values from recent transform calls into semantic\nclusters. Normally happens automatically every N transforms, but this\nendpoint lets you trigger it on-demand.\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  Curated summary of what's in a domain's frequency space.\n\n  - `domain_distribution?: object`\n  - `entity_clusters?: { label: string; count?: number; members?: string[]; }[]`\n  - `last_refreshed?: string`\n  - `last_updated?: string`\n  - `relationship_patterns?: { label: string; count?: number; members?: string[]; }[]`\n  - `signal_value_counts?: object`\n  - `total_documents?: number`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst response = await client.embeddings.bandSchemas.catalog.refresh('domain_id');\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.catalog.refresh',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.embeddings.bandSchemas.catalog.refresh('domain_id');\n\nconsole.log(response.domain_distribution);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.catalog.refresh',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.embeddings.band_schemas.catalog.refresh(\n    "domain_id",\n)\nprint(response.domain_distribution)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID/catalog/refresh \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },

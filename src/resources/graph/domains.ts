@@ -9,21 +9,30 @@ import { path } from '../../internal/utils/path';
 
 export class Domains extends APIResource {
   /**
-   * Create a custom domain
+   * Deprecated: use `POST /v1/embeddings/band-schemas`
+   * (client.embeddings.band_schemas).
+   *
+   * @deprecated
    */
   create(body: DomainCreateParams, options?: RequestOptions): APIPromise<DomainCreateResponse> {
     return this._client.post('/v1/graph/domains', { body, ...options });
   }
 
   /**
-   * Get a single domain by id
+   * Deprecated: use `GET /v1/embeddings/band-schemas/{domain_id}`
+   * (client.embeddings.band_schemas).
+   *
+   * @deprecated
    */
   retrieve(domainID: string, options?: RequestOptions): APIPromise<DomainRetrieveResponse> {
     return this._client.get(path`/v1/graph/domains/${domainID}`, options);
   }
 
   /**
-   * Update name, description, or signal_multipliers for a custom domain
+   * Deprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}`
+   * (client.embeddings.band_schemas).
+   *
+   * @deprecated
    */
   update(
     domainID: string,
@@ -34,14 +43,20 @@ export class Domains extends APIResource {
   }
 
   /**
-   * List available domains (builtins + caller's custom domains)
+   * Deprecated: use `GET /v1/embeddings/band-schemas`
+   * (client.embeddings.band_schemas).
+   *
+   * @deprecated
    */
   list(options?: RequestOptions): APIPromise<DomainListResponse> {
     return this._client.get('/v1/graph/domains', options);
   }
 
   /**
-   * Delete a custom domain
+   * Deprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}`
+   * (client.embeddings.band_schemas).
+   *
+   * @deprecated
    */
   delete(domainID: string, options?: RequestOptions): APIPromise<DomainDeleteResponse> {
     return this._client.delete(path`/v1/graph/domains/${domainID}`, options);
