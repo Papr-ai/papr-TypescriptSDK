@@ -74,14 +74,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst userResponse = await client.user.create({ external_id: 'user123' });\n\nconsole.log(userResponse.external_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/user \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "external_id": "user123",\n          "email": "user@example.com",\n          "metadata": {\n            "name": "bar",\n            "preferences": "bar"\n          },\n          "type": "developerUser"\n        }\'',
-      },
       python: {
         method: 'user.create',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nuser_response = client.user.create(\n    external_id="user123",\n)\nprint(user_response.external_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/user \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "external_id": "user123",\n          "email": "user@example.com",\n          "metadata": {\n            "name": "bar",\n            "preferences": "bar"\n          },\n          "type": "developerUser"\n        }\'',
       },
     },
   },
@@ -104,13 +104,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst users = await client.user.list();\n\nconsole.log(users.code);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/user \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'user.list',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nusers = client.user.list()\nprint(users.code)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/user \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -133,13 +133,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst userResponse = await client.user.get('user_id');\n\nconsole.log(userResponse.external_id);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/user/$USER_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'user.get',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nuser_response = client.user.get(\n    "user_id",\n)\nprint(user_response.external_id)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/user/$USER_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -163,14 +163,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst user = await client.user.delete('user_id');\n\nconsole.log(user.user_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/user/$USER_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'user.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nuser = client.user.delete(\n    user_id="user_id",\n)\nprint(user.user_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/user/$USER_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -196,14 +196,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.user.createBatch({ users: [{ external_id: 'user123' }] });\n\nconsole.log(response.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/user/batch \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "users": [\n            {\n              "external_id": "user123",\n              "email": "user@example.com",\n              "metadata": {\n                "name": "bar",\n                "preferences": "bar"\n              },\n              "type": "developerUser"\n            }\n          ]\n        }\'',
-      },
       python: {
         method: 'user.create_batch',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.user.create_batch(\n    users=[{\n        "external_id": "user123"\n    }],\n)\nprint(response.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/user/batch \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "users": [\n            {\n              "external_id": "user123",\n              "email": "user@example.com",\n              "metadata": {\n                "name": "bar",\n                "preferences": "bar"\n              },\n              "type": "developerUser"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -232,14 +232,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst userResponse = await client.user.update('user_id');\n\nconsole.log(userResponse.external_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/user/$USER_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "email": "updated.user@example.com",\n          "external_id": "updated_user_123",\n          "metadata": {\n            "name": "bar",\n            "preferences": "bar"\n          },\n          "type": "developerUser"\n        }\'',
-      },
       python: {
         method: 'user.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nuser_response = client.user.update(\n    user_id="user_id",\n)\nprint(user_response.external_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/user/$USER_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "email": "updated.user@example.com",\n          "external_id": "updated_user_123",\n          "metadata": {\n            "name": "bar",\n            "preferences": "bar"\n          },\n          "type": "developerUser"\n        }\'',
       },
     },
   },
@@ -281,14 +281,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst addMemoryResponse = await client.memory.add({\n  content: 'Meeting with John Smith from Acme Corp about the Q4 project timeline',\n});\n\nconsole.log(addMemoryResponse.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d "{\n          \\"content\\": \\"Meeting with John Smith from Acme Corp about the Q4 project timeline\\",\n          \\"context\\": [\n            {\n              \\"content\\": \\"Let\'s discuss the Q4 project timeline with John\\",\n              \\"role\\": \\"user\\"\n            },\n            {\n              \\"content\\": \\"I\'ll help you prepare for the timeline discussion. What are your key milestones?\\",\n              \\"role\\": \\"assistant\\"\n            }\n          ],\n          \\"external_user_id\\": \\"user_alice_123\\",\n          \\"metadata\\": {\n            \\"conversationId\\": \\"conv-123\\",\n            \\"customMetadata\\": {\n              \\"meeting_type\\": \\"planning\\",\n              \\"project_id\\": \\"q4-roadmap\\"\n            },\n            \\"hierarchical_structures\\": \\"Business/Meetings/Project Planning\\",\n            \\"location\\": \\"Conference Room A\\",\n            \\"sourceUrl\\": \\"https://calendar.example.com/meeting/123\\",\n            \\"topics\\": [\n              \\"product\\",\n              \\"planning\\",\n              \\"meetings\\"\n            ]\n          },\n          \\"policy\\": {\n            \\"acl\\": {\n              \\"read\\": [\n                \\"external_user:user_alice_123\\"\n              ],\n              \\"write\\": [\n                \\"external_user:user_alice_123\\"\n              ]\n            },\n            \\"consent\\": \\"implicit\\",\n            \\"graph\\": {\n              \\"link_to\\": [\n                \\"Person:name~John Smith\\",\n                \\"Company:name~Acme Corp\\",\n                \\"Meeting:title~Q4 project timeline\\"\n              ],\n              \\"mode\\": \\"auto\\"\n            },\n            \\"risk\\": \\"none\\",\n            \\"transform_embedding\\": {\n              \\"domain_id\\": \\"general\\",\n              \\"mode\\": \\"auto\\"\n            }\n          },\n          \\"type\\": \\"text\\"\n        }"',
-      },
       python: {
         method: 'memory.add',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nadd_memory_response = client.memory.add(\n    content="Meeting with John Smith from Acme Corp about the Q4 project timeline",\n)\nprint(add_memory_response.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d "{\n          \\"content\\": \\"Meeting with John Smith from Acme Corp about the Q4 project timeline\\",\n          \\"context\\": [\n            {\n              \\"content\\": \\"Let\'s discuss the Q4 project timeline with John\\",\n              \\"role\\": \\"user\\"\n            },\n            {\n              \\"content\\": \\"I\'ll help you prepare for the timeline discussion. What are your key milestones?\\",\n              \\"role\\": \\"assistant\\"\n            }\n          ],\n          \\"external_user_id\\": \\"user_alice_123\\",\n          \\"metadata\\": {\n            \\"conversationId\\": \\"conv-123\\",\n            \\"customMetadata\\": {\n              \\"meeting_type\\": \\"planning\\",\n              \\"project_id\\": \\"q4-roadmap\\"\n            },\n            \\"hierarchical_structures\\": \\"Business/Meetings/Project Planning\\",\n            \\"location\\": \\"Conference Room A\\",\n            \\"sourceUrl\\": \\"https://calendar.example.com/meeting/123\\",\n            \\"topics\\": [\n              \\"product\\",\n              \\"planning\\",\n              \\"meetings\\"\n            ]\n          },\n          \\"policy\\": {\n            \\"acl\\": {\n              \\"read\\": [\n                \\"external_user:user_alice_123\\"\n              ],\n              \\"write\\": [\n                \\"external_user:user_alice_123\\"\n              ]\n            },\n            \\"consent\\": \\"implicit\\",\n            \\"graph\\": {\n              \\"link_to\\": [\n                \\"Person:name~John Smith\\",\n                \\"Company:name~Acme Corp\\",\n                \\"Meeting:title~Q4 project timeline\\"\n              ],\n              \\"mode\\": \\"auto\\"\n            },\n            \\"risk\\": \\"none\\",\n            \\"transform_embedding\\": {\n              \\"domain_id\\": \\"general\\",\n              \\"mode\\": \\"auto\\"\n            }\n          },\n          \\"type\\": \\"text\\"\n        }"',
       },
     },
   },
@@ -327,14 +327,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst memory = await client.memory.update('memory_id');\n\nconsole.log(memory.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/$MEMORY_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d "{\n          \\"content\\": \\"Updated meeting notes from the product planning session\\",\n          \\"context\\": [\n            {\n              \\"content\\": \\"Let\'s update the Q2 product roadmap\\",\n              \\"role\\": \\"user\\"\n            },\n            {\n              \\"content\\": \\"I\'ll help you update the roadmap. What changes would you like to make?\\",\n              \\"role\\": \\"assistant\\"\n            }\n          ],\n          \\"metadata\\": {\n            \\"emoji tags\\": [\n              \\"string\\"\n            ],\n            \\"emotion tags\\": [\n              \\"string\\"\n            ],\n            \\"topics\\": [\n              \\"string\\"\n            ]\n          },\n          \\"relationships_json\\": [\n            {\n              \\"relation_type\\": \\"updates\\",\n              \\"metadata\\": {\n                \\"relevance\\": \\"bar\\"\n              },\n              \\"related_item_id\\": \\"previous_memory_item_id\\",\n              \\"related_item_type\\": \\"TextMemoryItem\\"\n            }\n          ],\n          \\"type\\": \\"text\\"\n        }"',
-      },
       python: {
         method: 'memory.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nmemory = client.memory.update(\n    memory_id="memory_id",\n)\nprint(memory.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/$MEMORY_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d "{\n          \\"content\\": \\"Updated meeting notes from the product planning session\\",\n          \\"context\\": [\n            {\n              \\"content\\": \\"Let\'s update the Q2 product roadmap\\",\n              \\"role\\": \\"user\\"\n            },\n            {\n              \\"content\\": \\"I\'ll help you update the roadmap. What changes would you like to make?\\",\n              \\"role\\": \\"assistant\\"\n            }\n          ],\n          \\"metadata\\": {\n            \\"emoji tags\\": [\n              \\"string\\"\n            ],\n            \\"emotion tags\\": [\n              \\"string\\"\n            ],\n            \\"topics\\": [\n              \\"string\\"\n            ]\n          },\n          \\"relationships_json\\": [\n            {\n              \\"relation_type\\": \\"updates\\",\n              \\"metadata\\": {\n                \\"relevance\\": \\"bar\\"\n              },\n              \\"related_item_id\\": \\"previous_memory_item_id\\",\n              \\"related_item_type\\": \\"TextMemoryItem\\"\n            }\n          ],\n          \\"type\\": \\"text\\"\n        }"',
       },
     },
   },
@@ -358,14 +358,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst memory = await client.memory.delete('memory_id');\n\nconsole.log(memory.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/$MEMORY_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'memory.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nmemory = client.memory.delete(\n    memory_id="memory_id",\n)\nprint(memory.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/$MEMORY_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -394,14 +394,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batchMemoryResponse = await client.memory.deleteAll();\n\nconsole.log(batchMemoryResponse.batch_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/all \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'memory.delete_all',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch_memory_response = client.memory.delete_all()\nprint(batch_memory_response.batch_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/all \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -430,14 +430,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst searchResponse = await client.memory.get('memory_id');\n\nconsole.log(searchResponse.search_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/$MEMORY_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'memory.get',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nsearch_response = client.memory.get(\n    memory_id="memory_id",\n)\nprint(search_response.search_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/$MEMORY_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -477,14 +477,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batchMemoryResponse = await client.memory.addBatch({\n  memories: [\n    { content: 'Meeting notes from the product planning session' },\n    { content: 'Follow-up tasks from the planning meeting' },\n  ],\n});\n\nconsole.log(batchMemoryResponse.batch_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/batch \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "memories": [\n            {\n              "content": "Meeting notes from the product planning session",\n              "metadata": {\n                "createdAt": "2024-03-21T10:00:00Z",\n                "emoji tags": [\n                  "string"\n                ],\n                "emotion tags": [\n                  "string"\n                ],\n                "topics": [\n                  "string"\n                ]\n              },\n              "type": "text"\n            },\n            {\n              "content": "Follow-up tasks from the planning meeting",\n              "metadata": {\n                "createdAt": "2024-03-21T11:00:00Z",\n                "emoji tags": [\n                  "string"\n                ],\n                "emotion tags": [\n                  "string"\n                ],\n                "topics": [\n                  "string"\n                ]\n              },\n              "type": "text"\n            }\n          ],\n          "batch_size": 10,\n          "external_user_id": "external_user_abcde",\n          "user_id": "internal_user_id_12345"\n        }\'',
-      },
       python: {
         method: 'memory.add_batch',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch_memory_response = client.memory.add_batch(\n    memories=[{\n        "content": "Meeting notes from the product planning session"\n    }, {\n        "content": "Follow-up tasks from the planning meeting"\n    }],\n)\nprint(batch_memory_response.batch_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/batch \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "memories": [\n            {\n              "content": "Meeting notes from the product planning session",\n              "metadata": {\n                "createdAt": "2024-03-21T10:00:00Z",\n                "emoji tags": [\n                  "string"\n                ],\n                "emotion tags": [\n                  "string"\n                ],\n                "topics": [\n                  "string"\n                ]\n              },\n              "type": "text"\n            },\n            {\n              "content": "Follow-up tasks from the planning meeting",\n              "metadata": {\n                "createdAt": "2024-03-21T11:00:00Z",\n                "emoji tags": [\n                  "string"\n                ],\n                "emotion tags": [\n                  "string"\n                ],\n                "topics": [\n                  "string"\n                ]\n              },\n              "type": "text"\n            }\n          ],\n          "batch_size": 10,\n          "external_user_id": "external_user_abcde",\n          "user_id": "internal_user_id_12345"\n        }\'',
       },
     },
   },
@@ -528,14 +528,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst searchResponse = await client.memory.search({\n  query:\n    \"Find recurring customer complaints about API performance from the last month. Focus on issues that multiple customers have mentioned and any specific feature requests or workflow improvements they've suggested.\",\n});\n\nconsole.log(searchResponse.search_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/search \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d "{\n          \\"query\\": \\"Find recurring customer complaints about API performance from the last month. Focus on issues that multiple customers have mentioned and any specific feature requests or workflow improvements they\'ve suggested.\\",\n          \\"enable_agentic_graph\\": false,\n          \\"external_user_id\\": \\"external_user_123\\",\n          \\"rank_results\\": true\n        }"',
-      },
       python: {
         method: 'memory.search',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nsearch_response = client.memory.search(\n    query="Find recurring customer complaints about API performance from the last month. Focus on issues that multiple customers have mentioned and any specific feature requests or workflow improvements they\'ve suggested.",\n)\nprint(search_response.search_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/search \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d "{\n          \\"query\\": \\"Find recurring customer complaints about API performance from the last month. Focus on issues that multiple customers have mentioned and any specific feature requests or workflow improvements they\'ve suggested.\\",\n          \\"enable_agentic_graph\\": false,\n          \\"external_user_id\\": \\"external_user_123\\",\n          \\"rank_results\\": true\n        }"',
       },
     },
   },
@@ -558,14 +558,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.memory.retrieveStatus('memory_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/status/$MEMORY_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'memory.retrieve_status',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.memory.retrieve_status(\n    "memory_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/status/$MEMORY_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -588,14 +588,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.memory.retrieveBatchStatus('batch_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/memory/batch/status/$BATCH_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'memory.retrieve_batch_status',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.memory.retrieve_batch_status(\n    "batch_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/memory/batch/status/$BATCH_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -626,14 +626,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst feedbackResponse = await client.feedback.submit({\n  feedbackData: { feedbackSource: 'inline', feedbackType: 'thumbs_up' },\n  search_id: 'abc123def456',\n});\n\nconsole.log(feedbackResponse.feedback_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/feedback \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "feedbackData": {\n            "feedbackSource": "inline",\n            "feedbackType": "thumbs_up",\n            "assistantMessage": {\n              "className": "PostMessage",\n              "objectId": "abc123def456",\n              "__type": "Pointer"\n            },\n            "citedMemoryIds": [\n              "mem_123",\n              "mem_456"\n            ],\n            "citedNodeIds": [\n              "node_123",\n              "node_456"\n            ],\n            "feedbackImpact": "positive",\n            "feedbackProcessed": true,\n            "feedbackScore": 1,\n            "feedbackText": "This answer was very helpful and accurate",\n            "feedbackValue": "helpful",\n            "userMessage": {\n              "className": "PostMessage",\n              "objectId": "abc123def456",\n              "__type": "Pointer"\n            }\n          },\n          "search_id": "abc123def456",\n          "external_user_id": "dev_api_key_123",\n          "user_id": "abc123def456"\n        }\'',
-      },
       python: {
         method: 'feedback.submit',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nfeedback_response = client.feedback.submit(\n    feedback_data={\n        "feedback_source": "inline",\n        "feedback_type": "thumbs_up",\n    },\n    search_id="abc123def456",\n)\nprint(feedback_response.feedback_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/feedback \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "feedbackData": {\n            "feedbackSource": "inline",\n            "feedbackType": "thumbs_up",\n            "assistantMessage": {\n              "className": "PostMessage",\n              "objectId": "abc123def456",\n              "__type": "Pointer"\n            },\n            "citedMemoryIds": [\n              "mem_123",\n              "mem_456"\n            ],\n            "citedNodeIds": [\n              "node_123",\n              "node_456"\n            ],\n            "feedbackImpact": "positive",\n            "feedbackProcessed": true,\n            "feedbackScore": 1,\n            "feedbackText": "This answer was very helpful and accurate",\n            "feedbackValue": "helpful",\n            "userMessage": {\n              "className": "PostMessage",\n              "objectId": "abc123def456",\n              "__type": "Pointer"\n            }\n          },\n          "search_id": "abc123def456",\n          "external_user_id": "dev_api_key_123",\n          "user_id": "abc123def456"\n        }\'',
       },
     },
   },
@@ -660,14 +660,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batchResponse = await client.feedback.submitBatch({\n  feedback_items: [\n    {\n      feedbackData: { feedbackSource: 'inline', feedbackType: 'thumbs_up' },\n      search_id: 'abc123def456',\n    },\n  ],\n});\n\nconsole.log(batchResponse.feedback_ids);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/feedback/batch \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "feedback_items": [\n            {\n              "feedbackData": {\n                "feedbackSource": "inline",\n                "feedbackType": "thumbs_up",\n                "assistantMessage": {\n                  "className": "PostMessage",\n                  "objectId": "abc123def456",\n                  "__type": "Pointer"\n                },\n                "citedMemoryIds": [\n                  "mem_123",\n                  "mem_456"\n                ],\n                "citedNodeIds": [\n                  "node_123",\n                  "node_456"\n                ],\n                "feedbackImpact": "positive",\n                "feedbackProcessed": true,\n                "feedbackScore": 1,\n                "feedbackText": "This answer was very helpful and accurate",\n                "feedbackValue": "helpful",\n                "userMessage": {\n                  "className": "PostMessage",\n                  "objectId": "abc123def456",\n                  "__type": "Pointer"\n                }\n              },\n              "search_id": "abc123def456",\n              "external_user_id": "dev_api_key_123",\n              "user_id": "abc123def456"\n            }\n          ]\n        }\'',
-      },
       python: {
         method: 'feedback.submit_batch',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch_response = client.feedback.submit_batch(\n    feedback_items=[{\n        "feedback_data": {\n            "feedback_source": "inline",\n            "feedback_type": "thumbs_up",\n        },\n        "search_id": "abc123def456",\n    }],\n)\nprint(batch_response.feedback_ids)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/feedback/batch \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "feedback_items": [\n            {\n              "feedbackData": {\n                "feedbackSource": "inline",\n                "feedbackType": "thumbs_up",\n                "assistantMessage": {\n                  "className": "PostMessage",\n                  "objectId": "abc123def456",\n                  "__type": "Pointer"\n                },\n                "citedMemoryIds": [\n                  "mem_123",\n                  "mem_456"\n                ],\n                "citedNodeIds": [\n                  "node_123",\n                  "node_456"\n                ],\n                "feedbackImpact": "positive",\n                "feedbackProcessed": true,\n                "feedbackScore": 1,\n                "feedbackText": "This answer was very helpful and accurate",\n                "feedbackValue": "helpful",\n                "userMessage": {\n                  "className": "PostMessage",\n                  "objectId": "abc123def456",\n                  "__type": "Pointer"\n                }\n              },\n              "search_id": "abc123def456",\n              "external_user_id": "dev_api_key_123",\n              "user_id": "abc123def456"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -691,14 +691,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst feedbackResponse = await client.feedback.getByID('feedback_id');\n\nconsole.log(feedbackResponse.feedback_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/feedback/$FEEDBACK_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'feedback.get_by_id',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nfeedback_response = client.feedback.get_by_id(\n    "feedback_id",\n)\nprint(feedback_response.feedback_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/feedback/$FEEDBACK_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -739,14 +739,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import fs from 'fs';\nimport Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst response = await client.document.upload({ file: fs.createReadStream('path/to/file') });\n\nconsole.log(response.document_status);",
       },
-      http: {
-        example:
-          "curl https://memory.papr.ai/v1/document \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN\" \\\n    -F 'file=@/path/to/file'",
-      },
       python: {
         method: 'document.upload',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nresponse = client.document.upload(\n    file=b"Example data",\n)\nprint(response.document_status)',
+      },
+      http: {
+        example:
+          "curl https://memory.papr.ai/v1/document \\\n    -H 'Content-Type: multipart/form-data' \\\n    -H \"Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN\" \\\n    -F 'file=@/path/to/file'",
       },
     },
   },
@@ -770,14 +770,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst response = await client.document.getStatus('upload_id');\n\nconsole.log(response.upload_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/document/status/$UPLOAD_ID \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
-      },
       python: {
         method: 'document.get_status',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nresponse = client.document.get_status(\n    upload_id="upload_id",\n)\nprint(response.upload_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/document/status/$UPLOAD_ID \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
       },
     },
   },
@@ -799,14 +799,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst response = await client.document.cancelProcessing('upload_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/document/$UPLOAD_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
-      },
       python: {
         method: 'document.cancel_processing',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nresponse = client.document.cancel_processing(\n    "upload_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/document/$UPLOAD_ID \\\n    -X DELETE \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
       },
     },
   },
@@ -852,14 +852,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst schema = await client.schemas.create({ name: 'x' });\n\nconsole.log(schema.success);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/schemas \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "name": "x"\n        }\'',
-      },
       python: {
         method: 'schemas.create',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nschema = client.schemas.create(\n    name="x",\n)\nprint(schema.success)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/schemas \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "name": "x"\n        }\'',
       },
     },
   },
@@ -883,13 +883,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst schemas = await client.schemas.list();\n\nconsole.log(schemas.success);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/schemas \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'schemas.list',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nschemas = client.schemas.list()\nprint(schemas.success)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/schemas \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -913,14 +913,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst schema = await client.schemas.retrieve('schema_id');\n\nconsole.log(schema.success);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/schemas/$SCHEMA_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'schemas.retrieve',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nschema = client.schemas.retrieve(\n    "schema_id",\n)\nprint(schema.success)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/schemas/$SCHEMA_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -944,14 +944,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst schema = await client.schemas.update('schema_id', { body: { foo: 'bar' } });\n\nconsole.log(schema.success);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/schemas/$SCHEMA_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "foo": "bar"\n        }\'',
-      },
       python: {
         method: 'schemas.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nschema = client.schemas.update(\n    schema_id="schema_id",\n    body={\n        "foo": "bar"\n    },\n)\nprint(schema.success)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/schemas/$SCHEMA_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "foo": "bar"\n        }\'',
       },
     },
   },
@@ -974,14 +974,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst schema = await client.schemas.delete('schema_id');\n\nconsole.log(schema.message);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/schemas/$SCHEMA_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'schemas.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nschema = client.schemas.delete(\n    "schema_id",\n)\nprint(schema.message)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/schemas/$SCHEMA_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1002,13 +1002,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.graphql.playground();\n\nconsole.log(response);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/graphql \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'graphql.playground',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.graphql.playground()\nprint(response)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/graphql \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1030,14 +1030,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.graphql.query();\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/graphql \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'graphql.query',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.graphql.query()\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/graphql \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1077,14 +1077,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.messages.store({\n  content: 'Can you help me plan the Q4 product roadmap?',\n  role: 'user',\n  sessionId: 'session_123',\n});\n\nconsole.log(response.content);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/messages \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "content": "Can you help me plan the Q4 product roadmap?",\n          "role": "user",\n          "sessionId": "session_123",\n          "metadata": {\n            "location": "Office",\n            "topics": [\n              "product",\n              "planning",\n              "roadmap"\n            ]\n          },\n          "process_messages": true,\n          "title": "Q4 Product Planning"\n        }\'',
-      },
       python: {
         method: 'messages.store',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.messages.store(\n    content="Can you help me plan the Q4 product roadmap?",\n    role="user",\n    session_id="session_123",\n)\nprint(response.content)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/messages \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "content": "Can you help me plan the Q4 product roadmap?",\n          "role": "user",\n          "sessionId": "session_123",\n          "metadata": {\n            "location": "Office",\n            "topics": [\n              "product",\n              "planning",\n              "roadmap"\n            ]\n          },\n          "process_messages": true,\n          "title": "Q4 Product Planning"\n        }\'',
       },
     },
   },
@@ -1108,14 +1108,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.messages.sessions.retrieveHistory('session_id');\n\nconsole.log(response.messages);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'messages.sessions.retrieve_history',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.messages.sessions.retrieve_history(\n    session_id="session_id",\n)\nprint(response.messages)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1138,14 +1138,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst response = await client.messages.sessions.retrieveStatus('session_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID/status \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
-      },
       python: {
         method: 'messages.sessions.retrieve_status',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nresponse = client.messages.sessions.retrieve_status(\n    "session_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID/status \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
       },
     },
   },
@@ -1169,14 +1169,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst response = await client.messages.sessions.compress('session_id');\n\nconsole.log(response.session_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID/compress \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
-      },
       python: {
         method: 'messages.sessions.compress',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nresponse = client.messages.sessions.compress(\n    "session_id",\n)\nprint(response.session_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID/compress \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
       },
     },
   },
@@ -1199,14 +1199,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst response = await client.messages.sessions.process('session_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID/process \\\n    -X POST \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
-      },
       python: {
         method: 'messages.sessions.process',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nresponse = client.messages.sessions.process(\n    "session_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID/process \\\n    -X POST \\\n    -H "Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN"',
       },
     },
   },
@@ -1229,14 +1229,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  bearerToken: process.env['PAPR_MEMORY_BEARER_TOKEN'], // This is the default and can be omitted\n});\n\nconst session = await client.messages.sessions.update('session_id');\n\nconsole.log(session);",
       },
-      http: {
-        example:
-          "curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN\" \\\n    -d '{}'",
-      },
       python: {
         method: 'messages.sessions.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    bearer_token=os.environ.get("PAPR_MEMORY_BEARER_TOKEN"),  # This is the default and can be omitted\n)\nsession = client.messages.sessions.update(\n    session_id="session_id",\n)\nprint(session)',
+      },
+      http: {
+        example:
+          "curl https://memory.papr.ai/v1/messages/sessions/$SESSION_ID \\\n    -X PATCH \\\n    -H 'Content-Type: application/json' \\\n    -H \"Authorization: Bearer $PAPR_MEMORY_BEARER_TOKEN\" \\\n    -d '{}'",
       },
     },
   },
@@ -1259,14 +1259,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.omo.exportMemories({ memory_ids: ['string'] });\n\nconsole.log(response.count);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/omo/export \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "memory_ids": [\n            "string"\n          ]\n        }\'',
-      },
       python: {
         method: 'omo.export_memories',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.omo.export_memories(\n    memory_ids=["string"],\n)\nprint(response.count)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/omo/export \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "memory_ids": [\n            "string"\n          ]\n        }\'',
       },
     },
   },
@@ -1290,14 +1290,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.omo.importMemories({ memories: [{ foo: 'bar' }] });\n\nconsole.log(response.memory_ids);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/omo/import \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "memories": [\n            {\n              "foo": "bar"\n            }\n          ]\n        }\'',
-      },
       python: {
         method: 'omo.import_memories',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.omo.import_memories(\n    memories=[{\n        "foo": "bar"\n    }],\n)\nprint(response.memory_ids)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/omo/import \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "memories": [\n            {\n              "foo": "bar"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -1319,14 +1319,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.omo.exportMemoriesAsJson({ memory_ids: 'memory_ids' });\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/omo/export.json \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'omo.export_memories_as_json',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.omo.export_memories_as_json(\n    memory_ids="memory_ids",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/omo/export.json \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1362,14 +1362,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.sync.getTiers();\n\nconsole.log(response.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/sync/tiers \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "embed_limit": 200,\n          "embed_model": "sbert",\n          "external_user_id": "external_user_abc",\n          "include_embeddings": false,\n          "max_tier0": 300,\n          "max_tier1": 1000,\n          "user_id": "internal_user_123",\n          "workspace_id": "workspace_123"\n        }\'',
-      },
       python: {
         method: 'sync.get_tiers',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.sync.get_tiers()\nprint(response.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/sync/tiers \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "embed_limit": 200,\n          "embed_model": "sbert",\n          "external_user_id": "external_user_abc",\n          "include_embeddings": false,\n          "max_tier0": 300,\n          "max_tier1": 1000,\n          "user_id": "internal_user_123",\n          "workspace_id": "workspace_123"\n        }\'',
       },
     },
   },
@@ -1397,13 +1397,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.sync.getDelta();\n\nconsole.log(response);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/sync/delta \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'sync.get_delta',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.sync.get_delta()\nprint(response)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/sync/delta \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1432,14 +1432,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst namespace = await client.namespace.create({ name: 'acme-production' });\n\nconsole.log(namespace.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "name": "acme-production",\n          "environment_type": "production",\n          "is_active": true\n        }\'',
-      },
       python: {
         method: 'namespace.create',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nnamespace = client.namespace.create(\n    name="acme-production",\n)\nprint(namespace.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "name": "acme-production",\n          "environment_type": "production",\n          "is_active": true\n        }\'',
       },
     },
   },
@@ -1462,13 +1462,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst namespaces = await client.namespace.list();\n\nconsole.log(namespaces.code);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/namespace \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'namespace.list',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nnamespaces = client.namespace.list()\nprint(namespaces.code)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/namespace \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1491,14 +1491,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst namespace = await client.namespace.retrieve('namespace_id');\n\nconsole.log(namespace.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'namespace.retrieve',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nnamespace = client.namespace.retrieve(\n    "namespace_id",\n)\nprint(namespace.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1528,14 +1528,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst namespace = await client.namespace.update('namespace_id');\n\nconsole.log(namespace.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "environment_type": "staging",\n          "is_active": true,\n          "name": "acme-staging"\n        }\'',
-      },
       python: {
         method: 'namespace.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nnamespace = client.namespace.update(\n    namespace_id="namespace_id",\n)\nprint(namespace.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "environment_type": "staging",\n          "is_active": true,\n          "name": "acme-staging"\n        }\'',
       },
     },
   },
@@ -1564,14 +1564,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst namespace = await client.namespace.delete('namespace_id');\n\nconsole.log(namespace.namespace_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'namespace.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nnamespace = client.namespace.delete(\n    namespace_id="namespace_id",\n)\nprint(namespace.namespace_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1600,14 +1600,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.namespace.createAPIKey('namespace_id', {\n  name: 'Acme Production API Key',\n});\n\nconsole.log(response.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/api-keys \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "name": "Acme Production API Key",\n          "environment": "production",\n          "permissions": [\n            "read",\n            "write",\n            "delete"\n          ]\n        }\'',
-      },
       python: {
         method: 'namespace.create_api_key',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.namespace.create_api_key(\n    namespace_id="namespace_id",\n    name="Acme Production API Key",\n)\nprint(response.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/api-keys \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "name": "Acme Production API Key",\n          "environment": "production",\n          "permissions": [\n            "read",\n            "write",\n            "delete"\n          ]\n        }\'',
       },
     },
   },
@@ -1636,14 +1636,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst instance = await client.namespace.instance.update('namespace_id');\n\nconsole.log(instance.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/instance \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "neo4j": {\n            "bolt_url": "neo4j+s://abc12345.databases.neo4j.io",\n            "password": "my-secret-password",\n            "graphql_endpoint": "https://abc12345-graphql.production-orch-0042.neo4j.io/graphql",\n            "username": "neo4j"\n          },\n          "provider": "gcp",\n          "region": "us-west1"\n        }\'',
-      },
       python: {
         method: 'namespace.instance.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ninstance = client.namespace.instance.update(\n    namespace_id="namespace_id",\n)\nprint(instance.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/instance \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "neo4j": {\n            "bolt_url": "neo4j+s://abc12345.databases.neo4j.io",\n            "password": "my-secret-password",\n            "graphql_endpoint": "https://abc12345-graphql.production-orch-0042.neo4j.io/graphql",\n            "username": "neo4j"\n          },\n          "provider": "gcp",\n          "region": "us-west1"\n        }\'',
       },
     },
   },
@@ -1667,14 +1667,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst instance = await client.namespace.instance.retrieve('namespace_id');\n\nconsole.log(instance.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/instance \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'namespace.instance.retrieve',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ninstance = client.namespace.instance.retrieve(\n    "namespace_id",\n)\nprint(instance.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/instance \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1697,14 +1697,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst instance = await client.namespace.instance.delete('namespace_id');\n\nconsole.log(instance.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/instance \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'namespace.instance.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ninstance = client.namespace.instance.delete(\n    "namespace_id",\n)\nprint(instance.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/namespace/$NAMESPACE_ID/instance \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1733,14 +1733,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst instance = await client.organization.instance.update();\n\nconsole.log(instance.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/organization/instance \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "neo4j": {\n            "bolt_url": "neo4j+s://abc12345.databases.neo4j.io",\n            "password": "my-secret-password",\n            "graphql_endpoint": "https://abc12345-graphql.production-orch-0042.neo4j.io/graphql",\n            "username": "neo4j"\n          },\n          "provider": "gcp",\n          "region": "us-west1"\n        }\'',
-      },
       python: {
         method: 'organization.instance.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ninstance = client.organization.instance.update()\nprint(instance.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/organization/instance \\\n    -X PUT \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "neo4j": {\n            "bolt_url": "neo4j+s://abc12345.databases.neo4j.io",\n            "password": "my-secret-password",\n            "graphql_endpoint": "https://abc12345-graphql.production-orch-0042.neo4j.io/graphql",\n            "username": "neo4j"\n          },\n          "provider": "gcp",\n          "region": "us-west1"\n        }\'',
       },
     },
   },
@@ -1762,14 +1762,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst instance = await client.organization.instance.retrieve();\n\nconsole.log(instance.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/organization/instance \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'organization.instance.retrieve',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ninstance = client.organization.instance.retrieve()\nprint(instance.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/organization/instance \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1791,14 +1791,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst instance = await client.organization.instance.delete();\n\nconsole.log(instance.code);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/organization/instance \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'organization.instance.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ninstance = client.organization.instance.delete()\nprint(instance.code)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/organization/instance \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1819,13 +1819,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.ai.getUsage();\n\nconsole.log(response);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/ai/usage \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'ai.get_usage',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.ai.get_usage()\nprint(response)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/ai/usage \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1846,14 +1846,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.ai.openai.createResponse();\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/ai/openai/responses \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'ai.openai.create_response',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.ai.openai.create_response()\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/ai/openai/responses \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1874,14 +1874,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.ai.openai.chat.createCompletion();\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/ai/openai/chat/completions \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'ai.openai.chat.create_completion',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.ai.openai.chat.create_completion()\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/ai/openai/chat/completions \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1902,14 +1902,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.ai.anthropic.sendMessage();\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/ai/anthropic/messages \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'ai.anthropic.send_message',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.ai.anthropic.send_message()\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/ai/anthropic/messages \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1931,14 +1931,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.ai.google.models.generateContent('model_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/ai/google/models/$MODEL_ID:generateContent \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'ai.google.models.generate_content',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.ai.google.models.generate_content(\n    "model_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/ai/google/models/$MODEL_ID:generateContent \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1960,14 +1960,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.ai.google.models.streamGenerateContent('model_id');\n\nconsole.log(response);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/ai/google/models/$MODEL_ID:streamGenerateContent \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'ai.google.models.stream_generate_content',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.ai.google.models.stream_generate_content(\n    "model_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/ai/google/models/$MODEL_ID:streamGenerateContent \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -1993,14 +1993,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.telemetry.trackEvent({ events: [{ event_name: 'event_name' }] });\n\nconsole.log(response.events_processed);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/telemetry/events \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "events": [\n            {\n              "event_name": "event_name"\n            }\n          ]\n        }\'',
-      },
       python: {
         method: 'telemetry.track_event',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.telemetry.track_event(\n    events=[{\n        "event_name": "event_name"\n    }],\n)\nprint(response.events_processed)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/telemetry/events \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "events": [\n            {\n              "event_name": "event_name"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -2022,13 +2022,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.login.initiate();\n\nconsole.log(response.message);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/login \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'login.initiate',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.login.initiate()\nprint(response.message)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/login \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2050,13 +2050,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.callback.process();\n\nconsole.log(response.code);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/callback \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'callback.process',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.callback.process()\nprint(response.code)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/callback \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2079,14 +2079,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst token = await client.token.create();\n\nconsole.log(token.user_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/token \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'token.create',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ntoken = client.token.create()\nprint(token.user_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/token \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2109,13 +2109,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst me = await client.me.retrieve();\n\nconsole.log(me.user_id);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/me \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'me.retrieve',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nme = client.me.retrieve()\nprint(me.user_id)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/me \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2137,13 +2137,13 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.logout.perform();\n\nconsole.log(response.logout_url);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/logout \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'logout.perform',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.logout.perform()\nprint(response.logout_url)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/logout \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2175,14 +2175,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.graph.transform({ text: 'text' });\n\nconsole.log(response.id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/graph/transform \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "text": "text"\n        }\'',
-      },
       python: {
         method: 'graph.transform',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.graph.transform(\n    text="text",\n)\nprint(response.id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/graph/transform \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "text": "text"\n        }\'',
       },
     },
   },
@@ -2218,14 +2218,14 @@ const EMBEDDED_METHODS: MethodEntry[] = [
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.graph.rerank({ documents: ['string'], query: 'string' });\n\nconsole.log(response.id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/graph/rerank \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "documents": [\n            "string"\n          ],\n          "query": "string"\n        }\'',
-      },
       python: {
         method: 'graph.rerank',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.graph.rerank(\n    documents=["string"],\n    query="string",\n)\nprint(response.id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/graph/rerank \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "documents": [\n            "string"\n          ],\n          "query": "string"\n        }\'',
       },
     },
   },
@@ -2234,26 +2234,26 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains',
     httpMethod: 'get',
     summary: "List available domains (builtins + caller's custom domains)",
-    description: "List available domains (builtins + caller's custom domains)",
+    description: 'Deprecated: use `GET /v1/embeddings/band-schemas` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) list',
     qualified: 'client.graph.domains.list',
     response:
       '{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }',
     markdown:
-      "## list\n\n`client.graph.domains.list(): { domains: object[]; }`\n\n**get** `/v1/graph/domains`\n\nList available domains (builtins + caller's custom domains)\n\n### Returns\n\n- `{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }`\n\n  - `domains: { description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }[]`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domains = await client.graph.domains.list();\n\nconsole.log(domains);\n```",
+      "## list\n\n`client.graph.domains.list(): { domains: object[]; }`\n\n**get** `/v1/graph/domains`\n\nDeprecated: use `GET /v1/embeddings/band-schemas` (client.embeddings.band_schemas).\n\n### Returns\n\n- `{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }`\n\n  - `domains: { description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }[]`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domains = await client.graph.domains.list();\n\nconsole.log(domains);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.list',
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst domains = await client.graph.domains.list();\n\nconsole.log(domains.domains);",
       },
-      http: {
-        example: 'curl https://memory.papr.ai/v1/graph/domains \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'graph.domains.list',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ndomains = client.graph.domains.list()\nprint(domains.domains)',
+      },
+      http: {
+        example: 'curl https://memory.papr.ai/v1/graph/domains \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2262,7 +2262,7 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains',
     httpMethod: 'post',
     summary: 'Create a custom domain',
-    description: 'Create a custom domain',
+    description: 'Deprecated: use `POST /v1/embeddings/band-schemas` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) create',
     qualified: 'client.graph.domains.create',
     params: [
@@ -2277,21 +2277,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
     markdown:
-      "## create\n\n`client.graph.domains.create(description: string, domain_id: string, name: string, signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[], catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**post** `/v1/graph/domains`\n\nCreate a custom domain\n\n### Parameters\n\n- `description: string`\n  What this domain models.\n\n- `domain_id: string`\n  Custom id, e.g. 'acme:support_tickets:1.0.0'.\n\n- `name: string`\n  Human-readable domain name.\n\n- `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  Per-domain signal definitions.\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Domain-level default signal weight multipliers. Applied automatically on every rerank/search request for this domain (unless the caller supplies their own signal_multipliers, which take priority). Keys are field names (e.g. 'key_claim') or Hz-strings (e.g. '70.0'). Values: 0.0 = disable band, 1.0 = unchanged, 2.0 = 2× boost.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(domain);\n```",
+      "## create\n\n`client.graph.domains.create(description: string, domain_id: string, name: string, signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[], catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**post** `/v1/graph/domains`\n\nDeprecated: use `POST /v1/embeddings/band-schemas` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `description: string`\n  What this domain models.\n\n- `domain_id: string`\n  Custom id, e.g. 'acme:support_tickets:1.0.0'.\n\n- `name: string`\n  Human-readable domain name.\n\n- `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  Per-domain signal definitions.\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Domain-level default signal weight multipliers. Applied automatically on every rerank/search request for this domain (unless the caller supplies their own signal_multipliers, which take priority). Keys are field names (e.g. 'key_claim') or Hz-strings (e.g. '70.0'). Values: 0.0 = disable band, 1.0 = unchanged, 2.0 = 2× boost.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.create',
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst domain = await client.graph.domains.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(domain.domain_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/graph/domains \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "description": "description",\n          "domain_id": "domain_id",\n          "name": "name",\n          "signals": [\n            {\n              "description": "description",\n              "name": "name"\n            }\n          ]\n        }\'',
-      },
       python: {
         method: 'graph.domains.create',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ndomain = client.graph.domains.create(\n    description="description",\n    domain_id="domain_id",\n    name="name",\n    signals=[{\n        "description": "description",\n        "name": "name",\n    }],\n)\nprint(domain.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/graph/domains \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "description": "description",\n          "domain_id": "domain_id",\n          "name": "name",\n          "signals": [\n            {\n              "description": "description",\n              "name": "name"\n            }\n          ]\n        }\'',
       },
     },
   },
@@ -2300,28 +2300,29 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains/{domain_id}',
     httpMethod: 'get',
     summary: 'Get a single domain by id',
-    description: 'Get a single domain by id',
+    description:
+      'Deprecated: use `GET /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) retrieve',
     qualified: 'client.graph.domains.retrieve',
     params: ['domain_id: string;'],
     response:
       "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
     markdown:
-      "## retrieve\n\n`client.graph.domains.retrieve(domain_id: string): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**get** `/v1/graph/domains/{domain_id}`\n\nGet a single domain by id\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.retrieve('domain_id');\n\nconsole.log(domain);\n```",
+      "## retrieve\n\n`client.graph.domains.retrieve(domain_id: string): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**get** `/v1/graph/domains/{domain_id}`\n\nDeprecated: use `GET /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.retrieve('domain_id');\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.retrieve',
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst domain = await client.graph.domains.retrieve('domain_id');\n\nconsole.log(domain.domain_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'graph.domains.retrieve',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ndomain = client.graph.domains.retrieve(\n    "domain_id",\n)\nprint(domain.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },
@@ -2330,7 +2331,8 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains/{domain_id}',
     httpMethod: 'put',
     summary: 'Update name, description, or signal_multipliers for a custom domain',
-    description: 'Update name, description, or signal_multipliers for a custom domain',
+    description:
+      'Deprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) update',
     qualified: 'client.graph.domains.update',
     params: [
@@ -2344,21 +2346,21 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     response:
       "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
     markdown:
-      "## update\n\n`client.graph.domains.update(domain_id: string, catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, description?: string, name?: string, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**put** `/v1/graph/domains/{domain_id}`\n\nUpdate name, description, or signal_multipliers for a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `description?: string`\n  Updated description.\n\n- `name?: string`\n  Updated human-readable name.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Replace the domain-level signal_multipliers entirely. Pass an empty dict {} to clear all multipliers. Omit the field to leave existing multipliers unchanged.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.update('domain_id');\n\nconsole.log(domain);\n```",
+      "## update\n\n`client.graph.domains.update(domain_id: string, catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, description?: string, name?: string, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**put** `/v1/graph/domains/{domain_id}`\n\nDeprecated: use `PUT /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `domain_id: string`\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `description?: string`\n  Updated description.\n\n- `name?: string`\n  Updated human-readable name.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Replace the domain-level signal_multipliers entirely. Pass an empty dict {} to clear all multipliers. Omit the field to leave existing multipliers unchanged.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.update('domain_id');\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.update',
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst domain = await client.graph.domains.update('domain_id');\n\nconsole.log(domain.domain_id);",
       },
-      http: {
-        example:
-          "curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -X PUT \\\n    -H 'Content-Type: application/json' \\\n    -H \"X-API-Key: $PAPR_MEMORY_API_KEY\" \\\n    -d '{}'",
-      },
       python: {
         method: 'graph.domains.update',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ndomain = client.graph.domains.update(\n    domain_id="domain_id",\n)\nprint(domain.domain_id)',
+      },
+      http: {
+        example:
+          "curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -X PUT \\\n    -H 'Content-Type: application/json' \\\n    -H \"X-API-Key: $PAPR_MEMORY_API_KEY\" \\\n    -d '{}'",
       },
     },
   },
@@ -2367,27 +2369,448 @@ const EMBEDDED_METHODS: MethodEntry[] = [
     endpoint: '/v1/graph/domains/{domain_id}',
     httpMethod: 'delete',
     summary: 'Delete a custom domain',
-    description: 'Delete a custom domain',
+    description:
+      'Deprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).',
     stainlessPath: '(resource) graph.domains > (method) delete',
     qualified: 'client.graph.domains.delete',
     params: ['domain_id: string;'],
     response: '{ deleted: boolean; domain_id: string; }',
     markdown:
-      "## delete\n\n`client.graph.domains.delete(domain_id: string): { deleted: boolean; domain_id: string; }`\n\n**delete** `/v1/graph/domains/{domain_id}`\n\nDelete a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ deleted: boolean; domain_id: string; }`\n\n  - `deleted: boolean`\n  - `domain_id: string`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.delete('domain_id');\n\nconsole.log(domain);\n```",
+      "## delete\n\n`client.graph.domains.delete(domain_id: string): { deleted: boolean; domain_id: string; }`\n\n**delete** `/v1/graph/domains/{domain_id}`\n\nDeprecated: use `DELETE /v1/embeddings/band-schemas/{domain_id}` (client.embeddings.band_schemas).\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ deleted: boolean; domain_id: string; }`\n\n  - `deleted: boolean`\n  - `domain_id: string`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst domain = await client.graph.domains.delete('domain_id');\n\nconsole.log(domain);\n```",
     perLanguage: {
       typescript: {
         method: 'client.graph.domains.delete',
         example:
           "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst domain = await client.graph.domains.delete('domain_id');\n\nconsole.log(domain.domain_id);",
       },
-      http: {
-        example:
-          'curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
-      },
       python: {
         method: 'graph.domains.delete',
         example:
           'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ndomain = client.graph.domains.delete(\n    "domain_id",\n)\nprint(domain.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/graph/domains/$DOMAIN_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'create',
+    endpoint: '/v1/embeddings',
+    httpMethod: 'post',
+    summary: 'Create query or document embeddings',
+    description:
+      'Embed one text or a batch with a Papr embedding model. Synchronous, for up to `max_batch_size` texts per call.\n\n**Models** (GET /v1/embeddings/models for live limits):\n- `papr-embed-code-1-4b` (2560 dims) and `papr-embed-code-1-0.6b` (1024 dims): plain text embeddings, strong on\n  code and technical text, 8,192-token context.\n- `papr-embed-schema-1-4b` and `papr-embed-schema-1-0.6b`: schema-aware embeddings that also encode the\n  structured dimensions of a band schema (`band_schema_id`), for retrieval that matches *why* two texts are similar.\n\n**Queries vs documents:** embed what you index with `input_type: "document"` and searches with\n`input_type: "query"` plus an `instruction`. Vectors are L2-normalised, so rank by dot product.\n\n**Errors:** `413` when a request exceeds `max_total_tokens_per_request` (split the batch), `429` with `Retry-After`\nwhen capacity is saturated. Inputs longer than the context are truncated and counted in `usage.truncated_inputs`.\nBilled per token (`usage.total_tokens`).',
+    stainlessPath: '(resource) embeddings > (method) create',
+    qualified: 'client.embeddings.create',
+    params: [
+      'input: string | string[];',
+      "input_type: 'query' | 'document';",
+      'band_schema_id?: string;',
+      'instruction?: string;',
+      'model?: string;',
+      "reasoning?: { effort?: 'low' | 'medium' | 'high' | 'max'; tier?: 'swift' | 'balanced' | 'frontier'; };",
+      'schema_id?: string;',
+      "scoring?: 'concat' | 'chamfer';",
+    ],
+    response:
+      "{ data: { embedding: number[]; index: number; object?: 'embedding'; }[]; meta: object; model: string; usage: { input_count: number; max_input_tokens?: number; reasoning_units?: number; total_tokens?: number; truncated_inputs?: number; }; object?: 'list'; }",
+    markdown:
+      "## create\n\n`client.embeddings.create(input: string | string[], input_type: 'query' | 'document', band_schema_id?: string, instruction?: string, model?: string, reasoning?: { effort?: 'low' | 'medium' | 'high' | 'max'; tier?: 'swift' | 'balanced' | 'frontier'; }, schema_id?: string, scoring?: 'concat' | 'chamfer'): { data: embedding_data[]; meta: object; model: string; usage: embedding_usage; object?: 'list'; }`\n\n**post** `/v1/embeddings`\n\nEmbed one text or a batch with a Papr embedding model. Synchronous, for up to `max_batch_size` texts per call.\n\n**Models** (GET /v1/embeddings/models for live limits):\n- `papr-embed-code-1-4b` (2560 dims) and `papr-embed-code-1-0.6b` (1024 dims): plain text embeddings, strong on\n  code and technical text, 8,192-token context.\n- `papr-embed-schema-1-4b` and `papr-embed-schema-1-0.6b`: schema-aware embeddings that also encode the\n  structured dimensions of a band schema (`band_schema_id`), for retrieval that matches *why* two texts are similar.\n\n**Queries vs documents:** embed what you index with `input_type: \"document\"` and searches with\n`input_type: \"query\"` plus an `instruction`. Vectors are L2-normalised, so rank by dot product.\n\n**Errors:** `413` when a request exceeds `max_total_tokens_per_request` (split the batch), `429` with `Retry-After`\nwhen capacity is saturated. Inputs longer than the context are truncated and counted in `usage.truncated_inputs`.\nBilled per token (`usage.total_tokens`).\n\n### Parameters\n\n- `input: string | string[]`\n  One text or up to `max_batch_size` texts (see /v1/embeddings/models).\n\n- `input_type: 'query' | 'document'`\n  `query` for search queries (requires `instruction`), `document` for the texts you index.\n\n- `band_schema_id?: string`\n  Schema models only: the band schema to encode against, e.g. `code_search:cosqa:2.0.0`. List them at GET /v1/embeddings/band-schemas.\n\n- `instruction?: string`\n  Required when `input_type` is `query`: the task prepended to each query, e.g. \"Given a code search query, retrieve relevant code snippets\". Send \"\" to embed bare. Not allowed for documents.\n\n- `model?: string`\n  Model id from GET /v1/embeddings/models. `papr-embed-code-1-*` returns plain text embeddings; `papr-embed-schema-1-*` returns schema-aware embeddings (set `band_schema_id`).\n\n- `reasoning?: { effort?: 'low' | 'medium' | 'high' | 'max'; tier?: 'swift' | 'balanced' | 'frontier'; }`\n  Live-teacher band generation. Provider-neutral by design.\n  - `effort?: 'low' | 'medium' | 'high' | 'max'`\n  - `tier?: 'swift' | 'balanced' | 'frontier'`\n\n- `schema_id?: string`\n  Deprecated alias of `band_schema_id`.\n\n- `scoring?: 'concat' | 'chamfer'`\n  Schema models only: how the bands are combined into the returned vector.\n\n### Returns\n\n- `{ data: { embedding: number[]; index: number; object?: 'embedding'; }[]; meta: object; model: string; usage: { input_count: number; max_input_tokens?: number; reasoning_units?: number; total_tokens?: number; truncated_inputs?: number; }; object?: 'list'; }`\n\n  - `data: { embedding: number[]; index: number; object?: 'embedding'; }[]`\n  - `meta: object`\n  - `model: string`\n  - `usage: { input_count: number; max_input_tokens?: number; reasoning_units?: number; total_tokens?: number; truncated_inputs?: number; }`\n  - `object?: 'list'`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst embeddingResponse = await client.embeddings.create({ input: ['def add(a, b): return a + b'], input_type: 'document' });\n\nconsole.log(embeddingResponse);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.create',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst embeddingResponse = await client.embeddings.create({\n  input: ['def add(a, b): return a + b'],\n  input_type: 'document',\n});\n\nconsole.log(embeddingResponse.data);",
+      },
+      python: {
+        method: 'embeddings.create',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nembedding_response = client.embeddings.create(\n    input=["def add(a, b): return a + b"],\n    input_type="document",\n)\nprint(embedding_response.data)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "input": [\n            "def add(a, b): return a + b"\n          ],\n          "input_type": "document",\n          "instruction": "Given a code search query, retrieve relevant code snippets",\n          "model": "papr-embed-code-1-4b"\n        }\'',
+      },
+    },
+  },
+  {
+    name: 'list',
+    endpoint: '/v1/embeddings/models',
+    httpMethod: 'get',
+    summary: 'List available Papr embedding models',
+    description:
+      'Models you can pass to POST /v1/embeddings, with their dimensions, context length and batch limits.',
+    stainlessPath: '(resource) embeddings.models > (method) list',
+    qualified: 'client.embeddings.models.list',
+    response:
+      "{ data: { id: string; description: string; dimensions: number; input_types: 'query' | 'document'[]; max_batch_size: number; max_context_tokens: number; max_total_tokens_per_request: number; reasoning_efforts: string[]; reasoning_tiers: string[]; schema_id: string; status: 'live' | 'preview' | 'planned'; supports_reasoning: boolean; object?: 'model'; open_weights?: boolean; owned_by?: 'papr-ai'; }[]; object?: 'list'; }",
+    markdown:
+      "## list\n\n`client.embeddings.models.list(): { data: embedding_model_info[]; object?: 'list'; }`\n\n**get** `/v1/embeddings/models`\n\nModels you can pass to POST /v1/embeddings, with their dimensions, context length and batch limits.\n\n### Returns\n\n- `{ data: { id: string; description: string; dimensions: number; input_types: 'query' | 'document'[]; max_batch_size: number; max_context_tokens: number; max_total_tokens_per_request: number; reasoning_efforts: string[]; reasoning_tiers: string[]; schema_id: string; status: 'live' | 'preview' | 'planned'; supports_reasoning: boolean; object?: 'model'; open_weights?: boolean; owned_by?: 'papr-ai'; }[]; object?: 'list'; }`\n\n  - `data: { id: string; description: string; dimensions: number; input_types: 'query' | 'document'[]; max_batch_size: number; max_context_tokens: number; max_total_tokens_per_request: number; reasoning_efforts: string[]; reasoning_tiers: string[]; schema_id: string; status: 'live' | 'preview' | 'planned'; supports_reasoning: boolean; object?: 'model'; open_weights?: boolean; owned_by?: 'papr-ai'; }[]`\n  - `object?: 'list'`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst embeddingModelList = await client.embeddings.models.list();\n\nconsole.log(embeddingModelList);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.models.list',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst embeddingModelList = await client.embeddings.models.list();\n\nconsole.log(embeddingModelList.data);",
+      },
+      python: {
+        method: 'embeddings.models.list',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nembedding_model_list = client.embeddings.models.list()\nprint(embedding_model_list.data)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/models \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'create',
+    endpoint: '/v1/embeddings/batches',
+    httpMethod: 'post',
+    summary: 'Create an asynchronous batch embedding job',
+    description: 'Create an asynchronous batch embedding job',
+    stainlessPath: '(resource) embeddings.batches > (method) create',
+    qualified: 'client.embeddings.batches.create',
+    params: [
+      'input_uri: string;',
+      'models: string[];',
+      "input_type?: 'document' | 'query';",
+      'instruction?: string;',
+      'max_tokens?: number;',
+      "output_dtype?: 'float16' | 'float32';",
+      "precision?: 'bfloat16' | 'float32';",
+      'shard_rows?: number;',
+      'test_preempt_after?: number;',
+    ],
+    response: 'object',
+    markdown:
+      "## create\n\n`client.embeddings.batches.create(input_uri: string, models: string[], input_type?: 'document' | 'query', instruction?: string, max_tokens?: number, output_dtype?: 'float16' | 'float32', precision?: 'bfloat16' | 'float32', shard_rows?: number, test_preempt_after?: number): object`\n\n**post** `/v1/embeddings/batches`\n\nCreate an asynchronous batch embedding job\n\n### Parameters\n\n- `input_uri: string`\n  gs://bucket/path.jsonl, one {\"id\", \"text\"} object per line. The batch service account needs read access.\n\n- `models: string[]`\n  Models to run over the same input, e.g. papr-embed-code-1-4b, papr-embed-code-1-0.6b, qwen3-embedding-4b. Each produces its own output set.\n\n- `input_type?: 'document' | 'query'`\n\n- `instruction?: string`\n\n- `max_tokens?: number`\n  Truncate each text to this many tokens.\n\n- `output_dtype?: 'float16' | 'float32'`\n\n- `precision?: 'bfloat16' | 'float32'`\n  Compute precision. bfloat16 is ~3x faster; float32 reproduces the published scores bit-for-bit.\n\n- `shard_rows?: number`\n  Rows per resumable unit. Smaller = less work lost to a preemption, more objects in GCS.\n\n- `test_preempt_after?: number`\n  Internal testing: simulate a spot preemption after this many finished shards (first attempt only).\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst batch = await client.embeddings.batches.create({ input_uri: 'input_uri', models: ['string'] });\n\nconsole.log(batch);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.create',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batch = await client.embeddings.batches.create({\n  input_uri: 'input_uri',\n  models: ['string'],\n});\n\nconsole.log(batch);",
+      },
+      python: {
+        method: 'embeddings.batches.create',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch = client.embeddings.batches.create(\n    input_uri="input_uri",\n    models=["string"],\n)\nprint(batch)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "input_uri": "input_uri",\n          "models": [\n            "string"\n          ]\n        }\'',
+      },
+    },
+  },
+  {
+    name: 'retrieve',
+    endpoint: '/v1/embeddings/batches/{job_id}',
+    httpMethod: 'get',
+    summary: 'Status and progress of a batch embedding job',
+    description: 'Status and progress of a batch embedding job',
+    stainlessPath: '(resource) embeddings.batches > (method) retrieve',
+    qualified: 'client.embeddings.batches.retrieve',
+    params: ['job_id: string;'],
+    response: 'object',
+    markdown:
+      "## retrieve\n\n`client.embeddings.batches.retrieve(job_id: string): object`\n\n**get** `/v1/embeddings/batches/{job_id}`\n\nStatus and progress of a batch embedding job\n\n### Parameters\n\n- `job_id: string`\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst batch = await client.embeddings.batches.retrieve('job_id');\n\nconsole.log(batch);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.retrieve',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst batch = await client.embeddings.batches.retrieve('job_id');\n\nconsole.log(batch);",
+      },
+      python: {
+        method: 'embeddings.batches.retrieve',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nbatch = client.embeddings.batches.retrieve(\n    "job_id",\n)\nprint(batch)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches/$JOB_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'cancel',
+    endpoint: '/v1/embeddings/batches/{job_id}',
+    httpMethod: 'delete',
+    summary: 'Cancel a batch embedding job (finished shards are kept)',
+    description: 'Cancel a batch embedding job (finished shards are kept)',
+    stainlessPath: '(resource) embeddings.batches > (method) cancel',
+    qualified: 'client.embeddings.batches.cancel',
+    params: ['job_id: string;'],
+    response: 'object',
+    markdown:
+      "## cancel\n\n`client.embeddings.batches.cancel(job_id: string): object`\n\n**delete** `/v1/embeddings/batches/{job_id}`\n\nCancel a batch embedding job (finished shards are kept)\n\n### Parameters\n\n- `job_id: string`\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst response = await client.embeddings.batches.cancel('job_id');\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.cancel',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.embeddings.batches.cancel('job_id');\n\nconsole.log(response);",
+      },
+      python: {
+        method: 'embeddings.batches.cancel',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.embeddings.batches.cancel(\n    "job_id",\n)\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches/$JOB_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'list_models',
+    endpoint: '/v1/embeddings/batches/models',
+    httpMethod: 'get',
+    summary: 'Models available to batch jobs',
+    description: 'Models available to batch jobs',
+    stainlessPath: '(resource) embeddings.batches > (method) list_models',
+    qualified: 'client.embeddings.batches.listModels',
+    response: 'object',
+    markdown:
+      "## list_models\n\n`client.embeddings.batches.listModels(): object`\n\n**get** `/v1/embeddings/batches/models`\n\nModels available to batch jobs\n\n### Returns\n\n- `object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst response = await client.embeddings.batches.listModels();\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.batches.listModels',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.embeddings.batches.listModels();\n\nconsole.log(response);",
+      },
+      python: {
+        method: 'embeddings.batches.list_models',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.embeddings.batches.list_models()\nprint(response)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/batches/models \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'list',
+    endpoint: '/v1/embeddings/band-schemas',
+    httpMethod: 'get',
+    summary: "List available domains (builtins + caller's custom domains)",
+    description: "List available domains (builtins + caller's custom domains)",
+    stainlessPath: '(resource) embeddings.band_schemas > (method) list',
+    qualified: 'client.embeddings.bandSchemas.list',
+    response:
+      '{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }',
+    markdown:
+      "## list\n\n`client.embeddings.bandSchemas.list(): { domains: object[]; }`\n\n**get** `/v1/embeddings/band-schemas`\n\nList available domains (builtins + caller's custom domains)\n\n### Returns\n\n- `{ domains: { description: string; domain_id: string; name: string; signals: object[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: object[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: object; signal_multipliers?: object; }[]; }`\n\n  - `domains: { description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }[]`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchemas = await client.embeddings.bandSchemas.list();\n\nconsole.log(bandSchemas);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.list',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchemas = await client.embeddings.bandSchemas.list();\n\nconsole.log(bandSchemas.domains);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.list',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schemas = client.embeddings.band_schemas.list()\nprint(band_schemas.domains)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'create',
+    endpoint: '/v1/embeddings/band-schemas',
+    httpMethod: 'post',
+    summary: 'Create a custom domain',
+    description: 'Create a custom domain',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) create',
+    qualified: 'client.embeddings.bandSchemas.create',
+    params: [
+      'description: string;',
+      'domain_id: string;',
+      'name: string;',
+      "signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[];",
+      'catalog_config?: { enabled?: boolean; refresh_every_n?: number; };',
+      'routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; };',
+      'signal_multipliers?: object;',
+    ],
+    response:
+      "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
+    markdown:
+      "## create\n\n`client.embeddings.bandSchemas.create(description: string, domain_id: string, name: string, signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[], catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**post** `/v1/embeddings/band-schemas`\n\nCreate a custom domain\n\n### Parameters\n\n- `description: string`\n  What this domain models.\n\n- `domain_id: string`\n  Custom id, e.g. 'acme:support_tickets:1.0.0'.\n\n- `name: string`\n  Human-readable domain name.\n\n- `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  Per-domain signal definitions.\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Domain-level default signal weight multipliers. Applied automatically on every rerank/search request for this domain (unless the caller supplies their own signal_multipliers, which take priority). Keys are field names (e.g. 'key_claim') or Hz-strings (e.g. '70.0'). Values: 0.0 = disable band, 1.0 = unchanged, 2.0 = 2× boost.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.create',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.create({\n  description: 'description',\n  domain_id: 'domain_id',\n  name: 'name',\n  signals: [{ description: 'description', name: 'name' }],\n});\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.create',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.create(\n    description="description",\n    domain_id="domain_id",\n    name="name",\n    signals=[{\n        "description": "description",\n        "name": "name",\n    }],\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas \\\n    -H \'Content-Type: application/json\' \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY" \\\n    -d \'{\n          "description": "description",\n          "domain_id": "domain_id",\n          "name": "name",\n          "signals": [\n            {\n              "description": "description",\n              "name": "name"\n            }\n          ]\n        }\'',
+      },
+    },
+  },
+  {
+    name: 'retrieve',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}',
+    httpMethod: 'get',
+    summary: 'Get a single domain by id',
+    description: 'Get a single domain by id',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) retrieve',
+    qualified: 'client.embeddings.bandSchemas.retrieve',
+    params: ['domain_id: string;'],
+    response:
+      "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
+    markdown:
+      "## retrieve\n\n`client.embeddings.bandSchemas.retrieve(domain_id: string): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**get** `/v1/embeddings/band-schemas/{domain_id}`\n\nGet a single domain by id\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.retrieve('domain_id');\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.retrieve',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.retrieve('domain_id');\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.retrieve',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.retrieve(\n    "domain_id",\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'update',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}',
+    httpMethod: 'put',
+    summary: 'Update name, description, or signal_multipliers for a custom domain',
+    description: 'Update name, description, or signal_multipliers for a custom domain',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) update',
+    qualified: 'client.embeddings.bandSchemas.update',
+    params: [
+      'domain_id: string;',
+      'catalog_config?: { enabled?: boolean; refresh_every_n?: number; };',
+      'description?: string;',
+      'name?: string;',
+      'routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; };',
+      'signal_multipliers?: object;',
+    ],
+    response:
+      "{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }",
+    markdown:
+      "## update\n\n`client.embeddings.bandSchemas.update(domain_id: string, catalog_config?: { enabled?: boolean; refresh_every_n?: number; }, description?: string, name?: string, routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }, signal_multipliers?: object): { description: string; domain_id: string; name: string; signals: signal_field[]; builtin?: boolean; catalog?: object; catalog_buffer?: catalog_buffer_entry[]; catalog_config?: object; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: graph_domain_routing_config; signal_multipliers?: object; }`\n\n**put** `/v1/embeddings/band-schemas/{domain_id}`\n\nUpdate name, description, or signal_multipliers for a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n- `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  Catalog settings on a domain.\n  - `enabled?: boolean`\n    Whether to auto-accumulate signals on transform.\n  - `refresh_every_n?: number`\n    Run LLM clustering after this many buffered entries.\n\n- `description?: string`\n  Updated description.\n\n- `name?: string`\n  Updated human-readable name.\n\n- `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  Domain-scoped CAESAR-VIII routing overrides (stored on graph_domains).\n  - `caesar4_source?: string`\n    Which ranking is exposed as rankings['caesar4'] to CAESAR-VIII rules (c4_c7_diverge, etc.). Accepts 'v4a' (default — alias to family-routed v4a / v3a fallback), 'v3a' (force v3a only), or 'legacy' (SKIP the alias; keep the original Jaccard / trust-score selection at rankings['caesar4'] and stash a copy at rankings['_caesar4_legacy']). Use 'legacy' to A/B C-VIII rules against the original SciFact calibration semantics. Label-free in all modes.\n  - `ce_gate_min_phi?: number`\n    Minimum phi to allow caesar7/baseline_rerank to bypass holographic floor.\n  - `disabled_rules?: string[]`\n    Global SciFact routing rule names to skip for this domain (e.g. 'DANGER_LOW_RSG_LOW_PHI').\n  - `egr_lambda_ce?: number`\n    Stacked EGR entailment fusion weight (0–1). Lower for code domains.\n  - `enabled_rule_packs?: string[]`\n    Named domain rule packs to run after global rules (e.g. 'cosqa_caesar8_v2').\n  - `enhanced_initial_source?: string`\n    CAESAR-VIII initial source for the CE-on path. Domain defaults may pin 'caesar4_5_v4a' on code_search for public enhanced; public max overrides to 'caesar7' unless this field is set.\n  - `holographic_floor?: boolean`\n    When true, never return a ranking worse than max(v4a, baseline) unless CE gate (ce_gate_min_phi) passes.\n  - `threshold_overrides?: object`\n    Optional CaesarConfig field overrides keyed by threshold name (e.g. {'cmas_c4_trust_jaccard_threshold': 0.95}).\n\n- `signal_multipliers?: object`\n  Replace the domain-level signal_multipliers entirely. Pass an empty dict {} to clear all multipliers. Omit the field to leave existing multipliers unchanged.\n\n### Returns\n\n- `{ description: string; domain_id: string; name: string; signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]; builtin?: boolean; catalog?: { domain_distribution?: object; entity_clusters?: object[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: object[]; signal_value_counts?: object; total_documents?: number; }; catalog_buffer?: { signals: object; timestamp: string; }[]; catalog_config?: { enabled?: boolean; refresh_every_n?: number; }; created_at?: string; owner_namespace_id?: string; owner_organization_id?: string; owner_user_id?: string; owner_workspace_id?: string; routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }; signal_multipliers?: object; }`\n\n  - `description: string`\n  - `domain_id: string`\n  - `name: string`\n  - `signals: { description: string; name: string; allowed_values?: string[]; frequency_hz?: number; required?: boolean; type?: 'enum' | 'text' | 'numeric' | 'date' | 'boolean' | 'multi_value_text'; weight?: number; }[]`\n  - `builtin?: boolean`\n  - `catalog?: { domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  - `catalog_buffer?: { signals: object; timestamp: string; }[]`\n  - `catalog_config?: { enabled?: boolean; refresh_every_n?: number; }`\n  - `created_at?: string`\n  - `owner_namespace_id?: string`\n  - `owner_organization_id?: string`\n  - `owner_user_id?: string`\n  - `owner_workspace_id?: string`\n  - `routing_config?: { caesar4_source?: string; ce_gate_min_phi?: number; disabled_rules?: string[]; egr_lambda_ce?: number; enabled_rule_packs?: string[]; enhanced_initial_source?: string; holographic_floor?: boolean; threshold_overrides?: object; }`\n  - `signal_multipliers?: object`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.update('domain_id');\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.update',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.update('domain_id');\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.update',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.update(\n    domain_id="domain_id",\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          "curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID \\\n    -X PUT \\\n    -H 'Content-Type: application/json' \\\n    -H \"X-API-Key: $PAPR_MEMORY_API_KEY\" \\\n    -d '{}'",
+      },
+    },
+  },
+  {
+    name: 'delete',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}',
+    httpMethod: 'delete',
+    summary: 'Delete a custom domain',
+    description: 'Delete a custom domain',
+    stainlessPath: '(resource) embeddings.band_schemas > (method) delete',
+    qualified: 'client.embeddings.bandSchemas.delete',
+    params: ['domain_id: string;'],
+    response: '{ deleted: boolean; domain_id: string; }',
+    markdown:
+      "## delete\n\n`client.embeddings.bandSchemas.delete(domain_id: string): { deleted: boolean; domain_id: string; }`\n\n**delete** `/v1/embeddings/band-schemas/{domain_id}`\n\nDelete a custom domain\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ deleted: boolean; domain_id: string; }`\n\n  - `deleted: boolean`\n  - `domain_id: string`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst bandSchema = await client.embeddings.bandSchemas.delete('domain_id');\n\nconsole.log(bandSchema);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.delete',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst bandSchema = await client.embeddings.bandSchemas.delete('domain_id');\n\nconsole.log(bandSchema.domain_id);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.delete',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nband_schema = client.embeddings.band_schemas.delete(\n    "domain_id",\n)\nprint(band_schema.domain_id)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID \\\n    -X DELETE \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'retrieve',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}/catalog',
+    httpMethod: 'get',
+    summary: 'Get the curated signal catalog for a domain',
+    description:
+      'Return the LLM-curated catalog showing what signal values exist in this domain.\n\nThe catalog is built incrementally from transform calls. It contains:\n- entity_clusters: semantically-grouped entity values\n- relationship_patterns: clustered relationship types\n- signal_value_counts: raw per-band value frequencies\n- domain_distribution: per-band document counts\n- total_documents: total transforms processed',
+    stainlessPath: '(resource) embeddings.band_schemas.catalog > (method) retrieve',
+    qualified: 'client.embeddings.bandSchemas.catalog.retrieve',
+    params: ['domain_id: string;'],
+    response:
+      '{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }',
+    markdown:
+      "## retrieve\n\n`client.embeddings.bandSchemas.catalog.retrieve(domain_id: string): { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }`\n\n**get** `/v1/embeddings/band-schemas/{domain_id}/catalog`\n\nReturn the LLM-curated catalog showing what signal values exist in this domain.\n\nThe catalog is built incrementally from transform calls. It contains:\n- entity_clusters: semantically-grouped entity values\n- relationship_patterns: clustered relationship types\n- signal_value_counts: raw per-band value frequencies\n- domain_distribution: per-band document counts\n- total_documents: total transforms processed\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  Curated summary of what's in a domain's frequency space.\n\n  - `domain_distribution?: object`\n  - `entity_clusters?: { label: string; count?: number; members?: string[]; }[]`\n  - `last_refreshed?: string`\n  - `last_updated?: string`\n  - `relationship_patterns?: { label: string; count?: number; members?: string[]; }[]`\n  - `signal_value_counts?: object`\n  - `total_documents?: number`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst catalog = await client.embeddings.bandSchemas.catalog.retrieve('domain_id');\n\nconsole.log(catalog);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.catalog.retrieve',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst catalog = await client.embeddings.bandSchemas.catalog.retrieve('domain_id');\n\nconsole.log(catalog.domain_distribution);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.catalog.retrieve',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\ncatalog = client.embeddings.band_schemas.catalog.retrieve(\n    "domain_id",\n)\nprint(catalog.domain_distribution)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID/catalog \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
+      },
+    },
+  },
+  {
+    name: 'refresh',
+    endpoint: '/v1/embeddings/band-schemas/{domain_id}/catalog/refresh',
+    httpMethod: 'post',
+    summary: 'Trigger LLM clustering on buffered signal values',
+    description:
+      'Process any buffered signal values through LLM clustering.\n\nThis merges raw signal values from recent transform calls into semantic\nclusters. Normally happens automatically every N transforms, but this\nendpoint lets you trigger it on-demand.',
+    stainlessPath: '(resource) embeddings.band_schemas.catalog > (method) refresh',
+    qualified: 'client.embeddings.bandSchemas.catalog.refresh',
+    params: ['domain_id: string;'],
+    response:
+      '{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }',
+    markdown:
+      "## refresh\n\n`client.embeddings.bandSchemas.catalog.refresh(domain_id: string): { domain_distribution?: object; entity_clusters?: catalog_entity_cluster[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: catalog_relationship_pattern[]; signal_value_counts?: object; total_documents?: number; }`\n\n**post** `/v1/embeddings/band-schemas/{domain_id}/catalog/refresh`\n\nProcess any buffered signal values through LLM clustering.\n\nThis merges raw signal values from recent transform calls into semantic\nclusters. Normally happens automatically every N transforms, but this\nendpoint lets you trigger it on-demand.\n\n### Parameters\n\n- `domain_id: string`\n\n### Returns\n\n- `{ domain_distribution?: object; entity_clusters?: { label: string; count?: number; members?: string[]; }[]; last_refreshed?: string; last_updated?: string; relationship_patterns?: { label: string; count?: number; members?: string[]; }[]; signal_value_counts?: object; total_documents?: number; }`\n  Curated summary of what's in a domain's frequency space.\n\n  - `domain_distribution?: object`\n  - `entity_clusters?: { label: string; count?: number; members?: string[]; }[]`\n  - `last_refreshed?: string`\n  - `last_updated?: string`\n  - `relationship_patterns?: { label: string; count?: number; members?: string[]; }[]`\n  - `signal_value_counts?: object`\n  - `total_documents?: number`\n\n### Example\n\n```typescript\nimport Papr from '@papr/memory';\n\nconst client = new Papr();\n\nconst response = await client.embeddings.bandSchemas.catalog.refresh('domain_id');\n\nconsole.log(response);\n```",
+    perLanguage: {
+      typescript: {
+        method: 'client.embeddings.bandSchemas.catalog.refresh',
+        example:
+          "import Papr from '@papr/memory';\n\nconst client = new Papr({\n  xAPIKey: process.env['PAPR_MEMORY_API_KEY'], // This is the default and can be omitted\n});\n\nconst response = await client.embeddings.bandSchemas.catalog.refresh('domain_id');\n\nconsole.log(response.domain_distribution);",
+      },
+      python: {
+        method: 'embeddings.band_schemas.catalog.refresh',
+        example:
+          'import os\nfrom papr_memory import Papr\n\nclient = Papr(\n    x_api_key=os.environ.get("PAPR_MEMORY_API_KEY"),  # This is the default and can be omitted\n)\nresponse = client.embeddings.band_schemas.catalog.refresh(\n    "domain_id",\n)\nprint(response.domain_distribution)',
+      },
+      http: {
+        example:
+          'curl https://memory.papr.ai/v1/embeddings/band-schemas/$DOMAIN_ID/catalog/refresh \\\n    -X POST \\\n    -H "X-API-Key: $PAPR_MEMORY_API_KEY"',
       },
     },
   },

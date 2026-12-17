@@ -115,6 +115,15 @@ import {
 } from './resources/user';
 import { AI, AIGetUsageResponse } from './resources/ai/ai';
 import {
+  EmbeddingCreateParams,
+  EmbeddingData,
+  EmbeddingRequest,
+  EmbeddingResponse,
+  EmbeddingUsage,
+  Embeddings,
+  ReasoningOptions,
+} from './resources/embeddings/embeddings';
+import {
   DocumentInput,
   Graph,
   GraphDomainRoutingConfig,
@@ -925,6 +934,7 @@ export class Papr {
   me: API.Me = new API.Me(this);
   logout: API.Logout = new API.Logout(this);
   graph: API.Graph = new API.Graph(this);
+  embeddings: API.Embeddings = new API.Embeddings(this);
 }
 
 Papr.User = User;
@@ -946,6 +956,7 @@ Papr.Token = Token;
 Papr.Me = Me;
 Papr.Logout = Logout;
 Papr.Graph = Graph;
+Papr.Embeddings = Embeddings;
 
 export declare namespace Papr {
   export type RequestOptions = Opts.RequestOptions;
@@ -1104,6 +1115,16 @@ export declare namespace Papr {
     type GraphTransformResponse as GraphTransformResponse,
     type GraphRerankParams as GraphRerankParams,
     type GraphTransformParams as GraphTransformParams,
+  };
+
+  export {
+    Embeddings as Embeddings,
+    type EmbeddingData as EmbeddingData,
+    type EmbeddingRequest as EmbeddingRequest,
+    type EmbeddingResponse as EmbeddingResponse,
+    type EmbeddingUsage as EmbeddingUsage,
+    type ReasoningOptions as ReasoningOptions,
+    type EmbeddingCreateParams as EmbeddingCreateParams,
   };
 
   export type ACLConfig = API.ACLConfig;
